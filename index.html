@@ -342,23 +342,15 @@
 
     <!-- ==================== TAB 5: 28 AWARDS ==================== -->
     <section class="tab-pane" id="tab-5">
-      <div class="card rounded-xl p-4 mb-4">
-        <div class="text-xs text-zinc-400 uppercase mb-2">🤬 The Profanity Leaderboard</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="space-y-1">
-            <div class="font-bold text-rose-400 mb-1">Most Total Swears</div>
-            <div class="flex justify-between"><span>🥇 мейр</span><span class="font-mono">306 (8.6%)</span></div>
-            <div class="flex justify-between"><span>🥈 mysticmans499</span><span class="font-mono">202 (10.2%)</span></div>
-            <div class="flex justify-between"><span>🥉 Astolfo the Saint</span><span class="font-mono">157 (4.2%)</span></div>
-            <div class="flex justify-between"><span>4. nuri's leka</span><span class="font-mono">140 (4.2%)</span></div>
+      <div class="card rounded-xl p-4 sm:p-5 mb-4 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <div class="text-xs text-zinc-400 uppercase font-bold tracking-wider">🤬 The Profanity Leaderboard</div>
+            <div class="text-[11px] text-zinc-500 italic">CSCI 231 (CSO) &amp; Hashim Ali vocabulary impact report • Tap either board for Top 10</div>
           </div>
-          <div class="space-y-1">
-            <div class="font-bold text-amber-400 mb-1">Highest Swear Rate (min 100 msgs)</div>
-            <div class="flex justify-between"><span>🥇 ГЛЕБ ДЕНИСОВИЧ</span><span class="font-mono">18.1% (39/216)</span></div>
-            <div class="flex justify-between"><span>🥈 youz3l</span><span class="font-mono">17.6% (32/182)</span></div>
-            <div class="flex justify-between"><span>😇 Purest Soul: Adilkhan D</span><span class="font-mono text-[#1db954]">0 swears / 1,667!</span></div>
-          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Live from Award Leaders</span>
         </div>
+        <div id="profanity-board" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
       </div>
       <div class="flex justify-between items-center mb-2">
         <div class="text-xs text-zinc-400">👆 Tap any award card to view the full <strong>Top 10 Leaderboard</strong> &amp; group roast!</div>
@@ -1172,6 +1164,47 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+    (function renderProfanityBoard() {
+      const sailors = (D.awardLeaders.sailor || []).slice(0, 4);
+      const rates = (D.awardLeaders.swear_rate || []).slice(0, 3);
+      const purest = (D.awardLeaders.purest || [])[0] || { name: 'Adilkhan D', val: '0 swears / 1,667 msgs' };
+      const numVal = (s) => parseFloat(String(s).replace(/,/g, '')) || 0;
+      const maxSailor = Math.max(1, ...sailors.map(x => numVal(x.val)));
+      const maxRate = Math.max(1, ...rates.map(x => numVal(x.val)));
+      const rowBar = (item, idx, max, color, isRate) => {
+        const pct = Math.max(10, Math.round((numVal(item.val) / max) * 100));
+        const rank = idx < 3 ? ['🥇', '🥈', '🥉'][idx] : `${idx + 1}.`;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between items-center gap-2">
+              <span class="truncate"><span class="font-mono text-zinc-400 mr-1">${rank}</span><strong class="text-zinc-100">${escHtml(item.name)}</strong></span>
+              <span class="font-mono text-[11px] shrink-0 ${isRate ? 'text-amber-300' : 'text-rose-300'}">${escHtml(item.val)}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-zinc-800/90 overflow-hidden"><div class="h-full rounded-full ${color}" style="width:${pct}%"></div></div>
+          </div>`;
+      };
+      document.getElementById('profanity-board').innerHTML = `
+        <div onclick="openAwardModal('sailor')" class="cursor-pointer rounded-xl bg-black/35 border border-zinc-800 hover:border-rose-500/50 p-3.5 space-y-2.5 transition">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-rose-400">🤬 Most Total Swears</span>
+            <span class="text-[10px] font-mono text-rose-300/80">Top 10 →</span>
+          </div>
+          <div class="space-y-2">${sailors.map((x, i) => rowBar(x, i, maxSailor, 'bg-gradient-to-r from-rose-500 to-pink-500', false)).join('')}</div>
+        </div>
+        <div class="rounded-xl bg-black/35 border border-zinc-800 p-3.5 flex flex-col justify-between space-y-2.5">
+          <div class="space-y-2.5 cursor-pointer" onclick="openAwardModal('swear_rate')">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-400">🌶️ Highest Swear Rate (min 100)</span>
+              <span class="text-[10px] font-mono text-amber-300/80">Top 10 →</span>
+            </div>
+            <div class="space-y-2">${rates.map((x, i) => rowBar(x, i, maxRate, 'bg-gradient-to-r from-amber-500 to-orange-500', true)).join('')}</div>
+          </div>
+          <div onclick="openAwardModal('purest')" class="cursor-pointer flex justify-between items-center gap-2 p-2 rounded-lg bg-[#1db954]/10 border border-[#1db954]/30 hover:border-[#1db954]/60 transition">
+            <span class="truncate"><span class="mr-1">😇</span><strong class="text-white">${escHtml(purest.name)}</strong> <span class="text-zinc-400 text-[10px]">(Purest)</span></span>
+            <span class="font-mono text-[11px] text-[#1db954] font-bold shrink-0">${escHtml(purest.val)}</span>
+          </div>
+        </div>`;
+    })();
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeAwardModal(); closeMbtiModal(); }
     });
@@ -1401,7 +1434,7 @@
       {bg:'from-sky-600 via-blue-950 to-zinc-950',tag:'06 / DEJA VU SYNDROME',bigNum:93,big:'93×',sub:'"Аттенданс есть?" was asked 93 separate times across 3 semesters. Nobody ever reads the syllabus.',quote:'"this is university, not detski sad" — Hans de Nivelle'},
       {bg:'from-emerald-600 via-cyan-950 to-zinc-950',tag:'07 / MOST BELOVED POST',big:'37⭐ (27❤️)',sub:'On Feb 5, 2026, orph dropped organized CSCI 152 notes and became an instant folk hero.',quote:'"/orph_save_us" — coined 18 times during March quizzes'},
       {bg:'from-violet-700 via-fuchsia-950 to-zinc-950',tag:'08 / PROFESSOR HALL OF FAME',big:'Asset & Ben',sub:'Asset ("Асет легенда") & Ben Tyler ("the goat") ruled CS, while Khalit, Meiramgul & Rosalia saved HST GPAs.',quote:'"i always do my labs without AI... my name is Aldiyar B." — nuri\'s leka (22⭐)'},
-      {bg:'from-pink-700 via-zinc-900 to-zinc-950',tag:'09 / SAINTS VS. CHAOS',big:'0 vs. 18.1%',sub:'Adilkhan D dropped 0 swears across 1,667 messages. Meanwhile youz3l swore in 18.1% of his, and Serik edited a message 200 days late.',quote:'"Ни один не назвал гороховый(" — 37-message soup debate'},
+      {bg:'from-pink-700 via-zinc-900 to-zinc-950',tag:'09 / SAINTS VS. CHAOS',big:'0 vs. 18.1%',sub:'Adilkhan D dropped 0 swears across 1,667 messages. Meanwhile ГЛЕБ ДЕНИСОВИЧ swore in 18.1% (39/216) of his, and Serik edited a message 200 days late.',quote:'"Ни один не назвал гороховый(" — 37-message soup debate'},
       {bg:'from-cyan-600 via-violet-900 to-zinc-950',tag:'10 / YOUR TURN TO DIVE',big:'🤿 CS29rillion',sub:'Think you actually know this chat? Survive 7 prompts (25s each), sink to 7,000m, and claim #1 on the live leaderboard!',cta:true}
     ];
     let sIdx = 0, storyTimer = null, storyPaused = false;
