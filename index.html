@@ -348,14 +348,14 @@
           <div class="space-y-1">
             <div class="font-bold text-rose-400 mb-1">Most Total Swears</div>
             <div class="flex justify-between"><span>🥇 мейр</span><span class="font-mono">306 (8.6%)</span></div>
-            <div class="flex justify-between"><span>🥈 mysticmans499</span><span class="font-mono">193 (9.7%)</span></div>
-            <div class="flex justify-between"><span>🥉 Astolfo the Saint</span><span class="font-mono">152 (4.1%)</span></div>
-            <div class="flex justify-between"><span>4. nuri's leka</span><span class="font-mono">125 (3.7%)</span></div>
+            <div class="flex justify-between"><span>🥈 mysticmans499</span><span class="font-mono">202 (10.2%)</span></div>
+            <div class="flex justify-between"><span>🥉 Astolfo the Saint</span><span class="font-mono">157 (4.2%)</span></div>
+            <div class="flex justify-between"><span>4. nuri's leka</span><span class="font-mono">140 (4.2%)</span></div>
           </div>
           <div class="space-y-1">
             <div class="font-bold text-amber-400 mb-1">Highest Swear Rate (min 100 msgs)</div>
-            <div class="flex justify-between"><span>🥇 youz3l</span><span class="font-mono">18.1% (33/182)</span></div>
-            <div class="flex justify-between"><span>🥈 ГЛЕБ ДЕНИСОВИЧ</span><span class="font-mono">17.6% (38/216)</span></div>
+            <div class="flex justify-between"><span>🥇 ГЛЕБ ДЕНИСОВИЧ</span><span class="font-mono">18.1% (39/216)</span></div>
+            <div class="flex justify-between"><span>🥈 youz3l</span><span class="font-mono">17.6% (32/182)</span></div>
             <div class="flex justify-between"><span>😇 Purest Soul: Adilkhan D</span><span class="font-mono text-[#1db954]">0 swears / 1,667!</span></div>
           </div>
         </div>
@@ -364,25 +364,6 @@
         <div class="text-xs text-zinc-400">👆 Tap any award card to view the full <strong>Top 10 Leaderboard</strong> &amp; group roast!</div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" id="awards-grid"></div>
-
-      <!-- Award Top 10 Modal -->
-      <div id="award-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this)closeAwardModal()">
-        <div class="card rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3 max-h-[85dvh] flex flex-col border border-[#1db954]/40">
-          <div class="flex justify-between items-start gap-2">
-            <div class="flex items-center gap-2.5">
-              <span id="aw-modal-icon" class="text-3xl"></span>
-              <div>
-                <div id="aw-modal-title" class="font-black text-base text-white"></div>
-                <div id="aw-modal-sub" class="text-xs font-mono text-[#1db954]"></div>
-              </div>
-            </div>
-            <button onclick="closeAwardModal()" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
-          </div>
-          <div id="aw-modal-roast" class="text-xs italic text-zinc-200 bg-black/45 border border-zinc-800 rounded-xl p-3 leading-relaxed"></div>
-          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">🏆 Top 10 Leaderboard</div>
-          <div id="aw-modal-list" class="overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== TAB 6: PROFS & COURSES ==================== -->
@@ -438,17 +419,6 @@
         <div class="card rounded-xl p-4 text-xs">
           <div class="font-bold text-sm">👻 Shadow Lurkers (XXXX) — <span id="lurker-cnt">76</span> Members</div>
           <div class="text-zinc-400 mt-0.5">Members with fewer than 15 messages. They read the 2 AM meltdowns, drop a 😭 reaction, and vanish.</div>
-        </div>
-      </div>
-
-      <div id="mbti-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this)closeMbtiModal()">
-        <div class="card rounded-xl max-w-lg w-full p-4 space-y-3 max-h-[85dvh] flex flex-col">
-          <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2"><span id="modal-badge" class="px-2 py-0.5 rounded font-mono font-black text-xs text-black"></span><span id="modal-title" class="font-bold text-sm"></span></div>
-            <button onclick="closeMbtiModal()" class="text-xs px-3 py-1.5 rounded bg-zinc-800">✕ Close</button>
-          </div>
-          <div id="modal-desc" class="text-xs text-zinc-400"></div>
-          <div id="modal-members" class="overflow-y-auto space-y-1 pr-1 text-xs"></div>
         </div>
       </div>
     </section>
@@ -571,6 +541,37 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- Award Top 10 Modal -->
+  <div id="award-modal" class="hidden fixed inset-0 z-50 bg-black/85 items-center justify-center p-3 sm:p-4" onclick="if(event.target===this)closeAwardModal()">
+    <div class="card rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3 max-h-[88dvh] flex flex-col border border-[#1db954]/50 shadow-2xl">
+      <div class="flex justify-between items-start gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="aw-modal-icon" class="text-3xl shrink-0"></span>
+          <div class="min-w-0">
+            <div id="aw-modal-title" class="font-black text-base text-white truncate"></div>
+            <div id="aw-modal-sub" class="text-xs font-mono text-[#1db954] truncate"></div>
+          </div>
+        </div>
+        <button onclick="closeAwardModal()" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 shrink-0">✕ Close</button>
+      </div>
+      <div id="aw-modal-roast" class="text-xs italic text-zinc-200 bg-black/45 border border-zinc-800 rounded-xl p-3 leading-relaxed shrink-0"></div>
+      <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-bold shrink-0">🏆 Top 10 Leaderboard</div>
+      <div id="aw-modal-list" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MBTI Modal -->
+  <div id="mbti-modal" class="hidden fixed inset-0 z-50 bg-black/85 items-center justify-center p-3 sm:p-4" onclick="if(event.target===this)closeMbtiModal()">
+    <div class="card rounded-xl max-w-lg w-full p-4 space-y-3 max-h-[88dvh] flex flex-col">
+      <div class="flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-2"><span id="modal-badge" class="px-2 py-0.5 rounded font-mono font-black text-xs text-black"></span><span id="modal-title" class="font-bold text-sm"></span></div>
+        <button onclick="closeMbtiModal()" class="text-xs px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
+      </div>
+      <div id="modal-desc" class="text-xs text-zinc-400 shrink-0"></div>
+      <div id="modal-members" class="flex-1 min-h-0 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+    </div>
   </div>
 
   <!-- Story Mode Overlay -->
@@ -1118,9 +1119,10 @@
     document.getElementById('ratios-list').innerHTML = D.ratios.slice(0,3).map(r=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><strong>${r.by} (${r.reacts}⭐)</strong> ratio'd ${r.origBy} (${r.origReacts}⭐): <span class="italic text-zinc-400">"${r.text}"</span></div>`).join('');
 
     // ==================== 5. 28 CLICKABLE AWARDS (TOP 10 MODAL + GROUP ROASTS) ====================
+    const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const awards = [
       {k:'sailor',i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)',q:'Single-handedly pushed the chat swear rate up every semester — and literally put "CSCI 231 Final Exam 07.12 15:00 Ballroom Left" in his Telegram name so nobody forgets the pain.'},
-      {k:'swear_rate',i:'🌶️',t:'Highest Swear Density',w:'youz3l',s:'18.1% of msgs',q:'Nearly 1 in 5 messages contains pure unfiltered profanity. Zero sugarcoating, 100% Hashim Ali / CSO stress response.'},
+      {k:'swear_rate',i:'🌶️',t:'Highest Swear Density',w:'ГЛЕБ ДЕНИСОВИЧ',s:'18.1% (39/216)',q:'Nearly 1 in 5 messages contains pure unfiltered profanity (edging out youz3l at 17.6%). Zero sugarcoating, 100% Hashim Ali / CSO stress response.'},
       {k:'purest',i:'😇',t:'Purest Soul (Literal Saint)',w:'Adilkhan D',s:'0 swears in 1,667 msgs!',q:'Survived CSCI 151, 152, CSO, and PL without dropping a single swear word. Are we sure Adilkhan isn\'t an undercover CS TA watching us?'},
       {k:'fastest',i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply',q:'Responds in 17 seconds flat — faster than Telegram sends notifications. Definitely had chat open on split-screen during lectures.'},
       {k:'streak',i:'🔥',t:'Ironman Streak',w:'мейр',s:'18d streak (304 days)',q:'Showed up on 304 of 484 days. If Ben Tyler gave attendance points for Telegram, мейр would graduate summa cum laude.'},
@@ -1131,21 +1133,21 @@
       {k:'questions',i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked',q:'342 question marks. Without шыши мыши asking what\'s on the quiz or if grades are out, half of CS \'29 would miss every midterm.'},
       {k:'answers',i:'🎓',t:'Unpaid TA / Homework Hero',w:'Astolfo the Saint',s:'424 Qs answered',q:'Answered 424 questions for free. Between Astolfo and orph\'s 37⭐ notes, the CS department owes them both an RA salary.'},
       {k:'caps',i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 ALL-CAPS outbursts',q:'Brought us the legendary 22⭐ no-AI pledge: "ANDDDD if BY ANYY CHANCEEE someeeoneee from their teams sees this my name is Aldiyar B."'},
-      {k:'laugh',i:'😂',t:'Chief Laugh Track',w:'Eldorado',s:'71 laughing msgs',q:'Plus 192 stickers and 765 reactions given — basically the studio audience keeping the chat from turning into a CSO funeral.'},
-      {k:'thanks',i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous',q:'Chaotic, loud, double-texts 1,533×, drops 58 crying emojis, yet still remembers her manners with спасибо & рахмет.'},
+      {k:'laugh',i:'😂',t:'Chief Laugh Track',w:'Eldorado',s:'68 laughing msgs',q:'Plus 192 stickers and 765 reactions given — basically the studio audience keeping the chat from turning into a CSO funeral.'},
+      {k:'thanks',i:'🙏',t:'Gratitude Monarch',w:'Моля',s:'27 thank-yous',q:'Up at 3 AM solving quizzes AND still the politest person in chat — narrowly edging out Adilkhan D and sagoosesus (26 each).'},
       {k:'edits',i:'✏️',t:'Perfectionist (Edits)',w:'Astolfo the Saint',s:'826 edited msgs',q:'826 edits — refuses to let a single typo survive in the JSON export, even at 5 AM.'},
       {k:'edit_shame',i:'🕰️',t:'Edit of Shame',w:'Serik',s:'4,790 hrs (~200d) later!',q:'Went back 6.5 MONTHS later to edit a message from Aug 2025 ("на вид такой же как человеческий"). What were you hiding, bro?'},
-      {k:'essay',i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg',q:'Writes full, punctuated WCS-grade paragraphs while everyone else communicates in "пон", "ага", and "/ardak_kuyrdak".'},
+      {k:'essay',i:'📜',t:'Essay Writer',w:'zhanserik',s:'77 chars avg',q:'Writes full WCS-grade paragraphs at 77 chars per message while half the chat communicates purely in "пон", "ага", and /ardak_kuyrdak.'},
       {k:'oneliner',i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091m)',q:'Maximum chaos per byte. Drops a 2-word meme, hands out 784 reactions, and vanishes back into the shadows.'},
-      {k:'double',i:'👯',t:'Serial Double-Texter',w:"nuri's leka",s:'1,533 double-texts',q:'Why send 1 clean message when you can split a single thought into 8 consecutive Telegram notifications?'},
+      {k:'double',i:'👯',t:'Serial Double-Texter',w:"nuri's leka",s:'1,547 double-texts',q:'Why send 1 clean message when you can split a single thought into 8 consecutive Telegram notifications?'},
       {k:'media',i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 media items',q:'Carrying the group\'s photo, meme, and sticker gallery on her back (167 photos + 153 stickers!).'},
       {k:'sticker',i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent',q:'Mostly 🌟 (229) and 🐈 (222) energy — physically incapable of replying without a cat sticker.'},
       {k:'sad',i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs',q:'Emotional barometer of Can\'t shower \'29 whenever midterm curves or Asset similarity checks drop.'},
       {k:'vocab',i:'📖',t:'Walking Dictionary',w:'Astolfo the Saint',s:'6,763 unique words',q:'Used 6,763 distinct words across Russian, English, Kazakh, C++ segfaults, and Hans quotes.'},
-      {k:'weekend',i:'🏖️',t:'No-Grass Weekend Tie',w:'S & мейр',s:'420 weekend msgs each',q:'Exact 420-420 tie on Saturdays & Sundays. Touching grass was clearly not a graduation requirement.'},
-      {k:'code',i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops',q:'Uses Telegram like CLion, pasting raw C/Python snippets plus 27 study links to rescue classmates before lab deadlines.'},
+      {k:'weekend',i:'🏖️',t:'No-Grass Weekend Tie',w:'мейр & S',s:'420 weekend msgs each',q:'Exact 420-420 tie on Saturdays & Sundays. Touching grass was clearly not a graduation requirement.'},
+      {k:'code',i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'9 code snippets',q:'Uses Telegram like CLion, pasting raw C/Python snippets plus 27 study links to rescue classmates before lab deadlines.'},
       {k:'self_rep',i:'🪞',t:'Self-Reply Podcaster',w:'Моля',s:'253 replies to self',q:'Replied to her own messages 253 times — running a full solo late-night podcast inside the reply thread.'},
-      {k:'smash_laugh',i:'🤣',t:'Keyboard Smash (Laugh)',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах',q:'Keyboard took permanent structural damage from a single laugh — literally 20+ consecutive хахах characters.'},
+      {k:'smash_laugh',i:'🤣',t:'Keyboard Smash (Laugh)',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах',q:'Keyboard took permanent structural damage from a single laugh — literally 29 consecutive хахах characters.'},
       {k:'smash_aaa',i:'😱',t:'Keyboard Smash (Scream)',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа',q:'Pure unfiltered primal scream preserved forever in Telegram history.'},
     ];
     function openAwardModal(k) {
@@ -1156,14 +1158,23 @@
       document.getElementById('aw-modal-title').textContent = a.t;
       document.getElementById('aw-modal-sub').textContent = `Winner: ${a.w} • ${a.s}`;
       document.getElementById('aw-modal-roast').textContent = a.q;
-      document.getElementById('aw-modal-list').innerHTML = list.map((item, idx) => `
-        <div class="flex justify-between items-center p-2 rounded-lg bg-zinc-900/90 border border-zinc-800">
-          <span class="truncate pr-2"><span class="font-mono text-zinc-400 mr-1.5">${idx<3?['🥇','🥈','🥉'][idx]:(idx+1)+'.'}</span><strong>${item.name}</strong></span>
-          <span class="font-mono text-cyan-300 shrink-0">${item.val}</span>
-        </div>`).join('');
-      document.getElementById('award-modal').classList.remove('hidden');
+      document.getElementById('aw-modal-list').innerHTML = list.length ? list.map((item, idx) => `
+        <div class="flex justify-between items-center p-2.5 rounded-lg ${idx === 0 ? 'bg-[#1db954]/15 border border-[#1db954]/45' : 'bg-zinc-900/90 border border-zinc-800'}">
+          <span class="truncate pr-2"><span class="font-mono text-zinc-400 mr-1.5">${idx<3?['🥇','🥈','🥉'][idx]:(idx+1)+'.'}</span><strong>${escHtml(item.name)}</strong></span>
+          <span class="font-mono ${idx===0?'text-[#1db954] font-bold':'text-cyan-300'} shrink-0">${escHtml(item.val)}</span>
+        </div>`).join('') : '<div class="text-zinc-400 text-center py-4">No leaderboard entries available.</div>';
+      const modal = document.getElementById('award-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
-    function closeAwardModal() { document.getElementById('award-modal').classList.add('hidden'); }
+    function closeAwardModal() {
+      const modal = document.getElementById('award-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAwardModal(); closeMbtiModal(); }
+    });
     document.getElementById('awards-grid').innerHTML = awards.map(a=>`
       <div onclick="openAwardModal('${a.k}')" class="cursor-pointer card hover:border-[#1db954] rounded-xl p-3.5 text-center flex flex-col justify-between transition">
         <div>
@@ -1236,9 +1247,15 @@
       document.getElementById('modal-title').textContent=`${meta.t} (${list.length})`;
       document.getElementById('modal-desc').textContent=`All ${list.length} members classified as ${type}`;
       document.getElementById('modal-members').innerHTML=list.map((m,i)=>`<div class="flex justify-between py-1 border-b border-zinc-800"><span>${i+1}. <strong>${m.name}</strong></span><span class="font-mono text-zinc-400">${m.msgs}m • ${m.streak}d</span></div>`).join('');
-      document.getElementById('mbti-modal').classList.remove('hidden');
+      const m = document.getElementById('mbti-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
-    function closeMbtiModal() { document.getElementById('mbti-modal').classList.add('hidden'); }
+    function closeMbtiModal() {
+      const m = document.getElementById('mbti-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
     function renderMBTI() {
       const q = document.getElementById('mbti-search').value.toLowerCase().trim();
       document.getElementById('mbti-compact-grid').innerHTML = Object.keys(mbtiMeta).map(type => {
