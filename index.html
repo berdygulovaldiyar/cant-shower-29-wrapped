@@ -78,6 +78,27 @@
     .slam-in { animation: slamIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .story-in { animation: slideFadeUp 0.5s ease-out forwards; }
     .wave-bar { animation: waveBar 0.9s ease-in-out infinite; transform-origin: bottom; }
+    @keyframes swimFish {
+      0% { left: -8%; transform: scaleX(1); }
+      100% { left: 106%; transform: scaleX(1); }
+    }
+    @keyframes swimFishLeft {
+      0% { left: 106%; transform: scaleX(-1); }
+      100% { left: -8%; transform: scaleX(-1); }
+    }
+    @keyframes sunRay {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.28; }
+    }
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-2px) rotate(0.8deg); }
+    }
+    .kr-fish { position: absolute; opacity: 0.55; pointer-events: none; animation: swimFish linear infinite; }
+    .kr-fish-l { position: absolute; opacity: 0.45; pointer-events: none; animation: swimFishLeft linear infinite; }
+    .kr-ray { position: absolute; top: 0; width: 78px; height: 110%; background: linear-gradient(180deg, rgba(186,230,253,0.30), transparent 82%); transform: skewX(-18deg); pointer-events: none; animation: sunRay 4.5s ease-in-out infinite; }
+    .kr-boat { animation: boatBob 3.2s ease-in-out infinite; transform-origin: bottom center; }
+    .kr-pixel-box { background: #161b26; border: 2px solid #2b3445; box-shadow: 0 6px 0 rgba(0,0,0,0.45); }
     /* Prevent iOS Safari auto-zoom on inputs (<16px) */
     @media (max-width: 639px) {
       input, select, textarea { font-size: 16px !important; }
@@ -139,7 +160,7 @@
           </div>
 
           <!-- Game Stage (Krillion Deep-Sea Tank) -->
-          <div id="kr-stage" class="relative overflow-hidden rounded-xl border border-cyan-500/30 p-4 sm:p-5 space-y-3 transition-all duration-700" style="background: linear-gradient(180deg, rgba(8,51,68,0.85) 0%, rgba(7,24,46,0.95) 100%);">
+          <div id="kr-stage" class="relative overflow-hidden rounded-xl border-2 border-[#2b3445] min-h-[455px] sm:min-h-[490px] flex flex-col justify-between transition-all duration-700" style="background: linear-gradient(180deg, #0b4a6f 0%, #072844 65%, #041527 100%);">
             <!-- Initial / Active / Summary rendered by JS -->
           </div>
         </div>
@@ -190,40 +211,41 @@
     <!-- ==================== TAB 2: OVERVIEW & FUNNIES ==================== -->
     <section class="tab-pane" id="tab-2">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">64,909</div><div class="text-xs text-zinc-400 mt-1">Total Messages</div></div>
-        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">255</div><div class="text-xs text-zinc-400 mt-1">Members</div></div>
-        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">484</div><div class="text-xs text-zinc-400 mt-1">Active Days</div></div>
-        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">1,419</div><div class="text-xs text-zinc-400 mt-1">Book Pages 📖</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">64,909</div><div class="text-xs text-zinc-400 mt-1">Total Messages</div><div class="text-[11px] text-zinc-500 italic mt-1">~134/day avoiding lectures</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">255</div><div class="text-xs text-zinc-400 mt-1">Members</div><div class="text-[11px] text-zinc-500 italic mt-1">76 of whom just lurk &amp; react 😭</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">484</div><div class="text-xs text-zinc-400 mt-1">Active Days</div><div class="text-[11px] text-zinc-500 italic mt-1">Only rested during May '25 silence</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">1,419</div><div class="text-xs text-zinc-400 mt-1">Book Pages 📖</div><div class="text-[11px] text-zinc-500 italic mt-1">Longer than C++ textbooks nobody opens</div></div>
       </div>
 
       <div class="card rounded-xl p-4 mb-4">
-        <div class="text-xs text-zinc-400 uppercase mb-2.5">📉 Semester Survival Index (Notice how swears climb every semester!)</div>
+        <div class="text-xs text-zinc-400 uppercase mb-0.5">📉 Semester Survival Index</div>
+        <div class="text-[11px] text-zinc-500 italic mb-2.5">Scientific proof that CSO &amp; PL doubled everyone's profanity rate.</div>
         <div id="semesters-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">⚡ Fastest Firefight</div><div class="text-xl font-bold text-rose-400 mt-1 font-mono">61 msgs / min</div><div class="text-xs text-zinc-400">Dec 6, 2025 at 16:07 (Finals!)</div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤫 Longest Silence</div><div class="text-xl font-bold text-cyan-400 mt-1 font-mono">10d 23h 09m</div><div class="text-xs text-zinc-400">May 8 – May 19, 2025 (both Ädılet!)</div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">✏️ Longest Edit of Shame</div><div class="text-sm font-bold text-amber-400 mt-1" id="edit-shame"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">⚡ Fastest Firefight</div><div class="text-xl font-bold text-rose-400 mt-1 font-mono">61 msgs / min</div><div class="text-xs text-zinc-400">Dec 6, 2025 16:07 — literally 1 msg/sec during Finals panic</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤫 Longest Silence</div><div class="text-xl font-bold text-cyan-400 mt-1 font-mono">10d 23h 09m</div><div class="text-xs text-zinc-400">May 8–19, 2025 — Ädılet said "Удачи вам" &amp; everyone vanished</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">✏️ Longest Edit of Shame</div><div class="text-sm font-bold text-amber-400 mt-1" id="edit-shame"></div><div class="text-[11px] text-zinc-500 italic mt-1">Witness protection program for typos</div></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🕰️ "Deja Vu" Questions</div><div id="dejavu-chart" class="space-y-2 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🐧 OS & Tech Stack Wars</div><div id="ostech-chart" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🕰️ "Deja Vu" Questions</div><div class="text-[11px] text-zinc-500 italic mb-2.5">93 people asked if attendance is taken instead of reading the syllabus.</div><div id="dejavu-chart" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🐧 OS & Tech Stack Wars</div><div class="text-[11px] text-zinc-500 italic mb-2.5">Ben Tyler single-handedly carried Ubuntu to #2 on this list.</div><div id="ostech-chart" class="space-y-2 text-xs"></div></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🏛️ Campus Spots</div><div id="campus-list" class="space-y-1 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🎒 Exam Survival Bag</div><div id="bag-list" class="space-y-1 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🗣️ Language Mix</div><div id="lang-list" class="space-y-1 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🖼️ Media Breakdown</div><div id="media-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🏛️ Campus Spots</div><div class="text-[11px] text-zinc-500 italic mb-2">Ballroom Left = trauma HQ</div><div id="campus-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🎒 Exam Survival Bag</div><div class="text-[11px] text-zinc-500 italic mb-2">Fuelled by RedBull &amp; prayer</div><div id="bag-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🗣️ Language Mix</div><div class="text-[11px] text-zinc-500 italic mb-2">Peak trilingual code-switching</div><div id="lang-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🖼️ Media Breakdown</div><div class="text-[11px] text-zinc-500 italic mb-2">2,160 photos, 7 brave voice notes</div><div id="media-list" class="space-y-1 text-xs"></div></div>
       </div>
 
       <!-- Chat DNA, Word Cloud, Obsessions & Forecast -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🧠 Rent-Free Obsessions</div><div id="obsessions-chart" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🧠 Rent-Free Obsessions</div><div class="text-[11px] text-zinc-500 italic mb-2.5">Named "Can't shower '29", yet shower was mentioned 34 times.</div><div id="obsessions-chart" class="space-y-2 text-xs"></div></div>
         <div class="card rounded-xl p-4 space-y-3 text-xs">
-          <div class="text-xs text-zinc-400 uppercase">🧬 Chat DNA</div>
+          <div class="text-xs text-zinc-400 uppercase">🧬 Chat DNA <span class="normal-case text-zinc-500 italic">— balanced chaos</span></div>
           <div><div class="flex justify-between mb-1"><span>Academic</span><span>Shitposting</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500" style="width:55%"></div></div></div>
           <div><div class="flex justify-between mb-1"><span>Russian</span><span>English</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-rose-500 to-blue-400" style="width:60%"></div></div></div>
           <div><div class="flex justify-between mb-1"><span>Chill</span><span>Panicking</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-[#1db954] to-rose-500" style="width:42%"></div></div></div>
@@ -233,12 +255,14 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="card rounded-xl p-4">
-          <div class="text-xs text-zinc-400 uppercase mb-2">🔤 Top 15 Vocabulary Words & Top Reactions</div>
+          <div class="text-xs text-zinc-400 uppercase">🔤 Top 15 Vocabulary Words & Top Reactions</div>
+          <div class="text-[11px] text-zinc-500 italic mb-2">"кст", "кстати", and ❤️ doing heavy lifting across all 4 semesters</div>
           <div id="top-words-cloud" class="flex flex-wrap gap-1.5 mb-3"></div>
           <div id="top-react-emojis" class="flex flex-wrap gap-3 pt-2 border-t border-zinc-800 text-center text-xs"></div>
         </div>
         <div class="card rounded-xl p-4 space-y-2 text-xs">
           <div class="text-xs text-zinc-400 uppercase">🔮 2027 Forecast & Keyboard Smash Records</div>
+          <div class="text-[11px] text-zinc-500 italic">Mathematically projected trauma + literal palm-on-keyboard moments</div>
           <div id="smash-record" class="p-2.5 rounded bg-zinc-900 border border-zinc-800"></div>
           <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800">🎧 <strong>Spotify Top Chat Genres:</strong> 42% CSO/PL Trauma • 23% Exam Panic • 18% /ardak_kuyrdak • 11% Registration Wars • 6% Studying</div>
           <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800">🔮 <strong>2027 Forecast:</strong> At +0.65%/sem swear growth, Spring '27 hits <strong>3.7% profanity</strong> and <code>/ardak_kuyrdak</code> passes <strong>1,000 invocations</strong>.</div>
@@ -250,32 +274,34 @@
     <section class="tab-pane" id="tab-3">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
         <div class="card rounded-xl p-4">
-          <div class="text-xs text-zinc-400 uppercase mb-2">🕐 Messages by Hour (00h – 23h)</div>
+          <div class="text-xs text-zinc-400 uppercase">🕐 Messages by Hour (00h – 23h)</div>
+          <div class="text-[11px] text-zinc-500 italic mb-2">Prime procrastination hits at 20:00 (5,485); at 06:00 (115) even CS majors pass out.</div>
           <div id="hour-chart" class="space-y-1"></div>
-          <div class="text-xs text-zinc-400 mt-2">Peak: <strong>20:00</strong> (5,485) • Sleep: <strong>06:00</strong> (115)</div>
         </div>
         <div class="space-y-3">
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📅 Messages by Weekday</div><div id="weekday-chart" class="space-y-1.5"></div></div>
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔥 All-Time Busiest Days</div><div id="busiest-days-list" class="space-y-1 text-xs"></div></div>
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤖 AI / Vibecoding Mentions by Month</div><div id="ai-month-chart" class="space-y-1"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">📅 Messages by Weekday</div><div class="text-[11px] text-zinc-500 italic mb-2">Thursday = deadline panic; Sunday = pretending to touch grass.</div><div id="weekday-chart" class="space-y-1.5"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🔥 All-Time Busiest Days</div><div class="text-[11px] text-zinc-500 italic mb-2">Midterms + Registration + Finals = pure server meltdown.</div><div id="busiest-days-list" class="space-y-1 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤖 AI / Vibecoding Mentions by Month</div><div class="text-[11px] text-zinc-500 italic mb-2">From "aislop" jokes to similarity-check paranoia.</div><div id="ai-month-chart" class="space-y-1"></div></div>
         </div>
       </div>
 
       <div class="card rounded-xl p-4 mb-4">
-        <div class="text-xs text-zinc-400 uppercase mb-2">📈 20-Month Activity Rollercoaster (Apr '25 – Nov '26)</div>
+        <div class="text-xs text-zinc-400 uppercase">📈 20-Month Activity Rollercoaster (Apr '25 – Nov '26)</div>
+        <div class="text-[11px] text-zinc-500 italic mb-2">Dec '25 (8,616) &amp; Sep '26 (8,612) tied for collective academic distress.</div>
         <div id="month-rollercoaster" class="space-y-1"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div class="card rounded-xl p-4">
-          <div class="text-xs text-zinc-400 uppercase mb-2.5">👥 Top 15 All-Time Chatters</div>
+          <div class="text-xs text-zinc-400 uppercase">👥 Top 15 All-Time Chatters</div>
+          <div class="text-[11px] text-zinc-500 italic mb-2.5">Top 3 alone wrote ~10,654 messages (1 in 6 of the entire chat).</div>
           <div id="top15-chatters" class="space-y-1.5 text-xs"></div>
         </div>
         <div class="space-y-3">
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤝 Reply BFFs (Most Mutual Replies)</div><div id="reply-bffs-list" class="space-y-1.5 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤝 Reply BFFs (Most Mutual Replies)</div><div class="text-[11px] text-zinc-500 italic mb-2">Could've been DMs, chose to entertain 255 witnesses instead.</div><div id="reply-bffs-list" class="space-y-1.5 text-xs"></div></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">⭐ Most Reactions Received</div><div id="react-rec-list" class="space-y-1 text-xs"></div></div>
-            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🫶 Most Reactions Given</div><div id="react-giv-list" class="space-y-1 text-xs"></div></div>
+            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">⭐ Most Reactions Received</div><div class="text-[11px] text-zinc-500 italic mb-2">Certified crowd-pleasers.</div><div id="react-rec-list" class="space-y-1 text-xs"></div></div>
+            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🫶 Most Reactions Given</div><div class="text-[11px] text-zinc-500 italic mb-2">Never leaves a good meme un-hearted.</div><div id="react-giv-list" class="space-y-1 text-xs"></div></div>
           </div>
         </div>
       </div>
@@ -285,28 +311,29 @@
     <section class="tab-pane" id="tab-4">
       <div class="card rounded-xl p-4 mb-4">
         <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-          <div><div class="font-bold text-sm">📈 Top 10 Chatters by Month</div><div class="text-xs text-zinc-400">Apr 2025 – Nov 2026</div></div>
+          <div><div class="font-bold text-sm">📈 Top 10 Chatters by Month</div><div class="text-xs text-zinc-400">Watch who carried every semester and who quietly retired.</div></div>
           <select id="month-select" onchange="renderMonthTop10()" class="px-3 py-1.5 rounded-lg text-xs bg-zinc-900 border border-zinc-700 text-white"></select>
         </div>
         <div id="month-top10-list" class="space-y-2 text-xs"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔥 Ironman Daily Streaks</div><div id="streak-list" class="space-y-1.5 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">⚡ Fastest Fingers (Median)</div><div id="fast-list" class="space-y-1.5 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📅 Every-Month Regulars</div><div id="everymonth-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🔥 Ironman Daily Streaks</div><div class="text-[11px] text-zinc-500 italic mb-2">Higher attendance here than 9 AM lectures.</div><div id="streak-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">⚡ Fastest Fingers (Median)</div><div class="text-[11px] text-zinc-500 italic mb-2">Zero ping, permanently tab-Alt+Tabbed.</div><div id="fast-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">📅 Every-Month Regulars</div><div class="text-[11px] text-zinc-500 italic mb-2">macdriver &amp; Zhasulan: literally 20/20 months!</div><div id="everymonth-list" class="space-y-1.5 text-xs"></div></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🚀 Benchwarmer → MVP</div><div id="improved-list" class="space-y-1.5 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🏖️ Retired Fall '25 Legends</div><div id="retired-list" class="space-y-1.5 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤐 Talking to the Wall (% Ignored)</div><div id="ignored-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🚀 Benchwarmer → MVP</div><div class="text-[11px] text-zinc-500 italic mb-2">Freshman year warm-up → Sophomore takeover.</div><div id="improved-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🏖️ Retired Fall '25 Legends</div><div class="text-[11px] text-zinc-500 italic mb-2">Invented /ardak_kuyrdak &amp; /burn_hst, then dipped.</div><div id="retired-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤐 Talking to the Wall</div><div class="text-[11px] text-zinc-500 italic mb-2">Highest % of messages with 0 replies &amp; 0 reacts.</div><div id="ignored-list" class="space-y-1.5 text-xs"></div></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">👻 Last Words Before Vanishing</div><div id="vanished-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">👻 Last Words Before Vanishing</div><div class="text-[11px] text-zinc-500 italic mb-2">Active in '25, zero messages in Fall '26. RIP legends.</div><div id="vanished-list" class="space-y-2 text-xs"></div></div>
         <div class="card rounded-xl p-4">
-          <div class="text-xs text-zinc-400 uppercase mb-2">🥊 Fast 1v1 Debates (&lt;3m replies) & 🫠 Ratio'd</div>
+          <div class="text-xs text-zinc-400 uppercase">🥊 Fast 1v1 Debates &amp; 🫠 Ratio'd Hall</div>
+          <div class="text-[11px] text-zinc-500 italic mb-2">Sub-3-minute reply ping-pong &amp; replies that cooked the OP.</div>
           <div id="debates-list" class="space-y-1 text-xs mb-3"></div>
           <div id="ratios-list" class="space-y-2 text-xs"></div>
         </div>
@@ -333,18 +360,46 @@
           </div>
         </div>
       </div>
+      <div class="flex justify-between items-center mb-2">
+        <div class="text-xs text-zinc-400">👆 Tap any award card to view the full <strong>Top 10 Leaderboard</strong> &amp; group roast!</div>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" id="awards-grid"></div>
+
+      <!-- Award Top 10 Modal -->
+      <div id="award-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this)closeAwardModal()">
+        <div class="card rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3 max-h-[85dvh] flex flex-col border border-[#1db954]/40">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="aw-modal-icon" class="text-3xl"></span>
+              <div>
+                <div id="aw-modal-title" class="font-black text-base text-white"></div>
+                <div id="aw-modal-sub" class="text-xs font-mono text-[#1db954]"></div>
+              </div>
+            </div>
+            <button onclick="closeAwardModal()" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
+          </div>
+          <div id="aw-modal-roast" class="text-xs italic text-zinc-200 bg-black/45 border border-zinc-800 rounded-xl p-3 leading-relaxed"></div>
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">🏆 Top 10 Leaderboard</div>
+          <div id="aw-modal-list" class="overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 6: PROFS & COURSES ==================== -->
     <section class="tab-pane" id="tab-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div class="space-y-2.5">
-          <div class="font-bold text-sm">🎓 Professor Love Rankings (Deduplicated — 15 Profs)</div>
+          <div>
+            <div class="font-bold text-sm">🎓 Professor Love Rankings (Deduplicated — 15 Profs)</div>
+            <div class="text-[11px] text-zinc-500 italic">Ben & Ardak carry CS29 morale; Hashim triggers immediate PTSD flashcards.</div>
+          </div>
           <div id="prof-list" class="space-y-2.5"></div>
         </div>
         <div class="space-y-2.5">
-          <div class="font-bold text-sm">📚 How Every Course Is Perceived</div>
+          <div>
+            <div class="font-bold text-sm">📚 How Every Course Is Perceived</div>
+            <div class="text-[11px] text-zinc-500 italic">CSCI 231 (CSO) owns 657 stress messages. MUS 101 is the designated beach episode.</div>
+          </div>
           <div id="courses-list" class="space-y-2.5"></div>
           <div class="card rounded-xl p-4 mt-3 space-y-2 text-xs">
             <div class="text-xs text-zinc-400 uppercase">💬 Iconic Prof Quotes</div>
@@ -360,6 +415,7 @@
 
     <!-- ==================== TAB 7: MBTI (4x4 & FULL LIST) ==================== -->
     <section class="tab-pane" id="tab-7">
+      <div class="mb-2.5 text-xs text-zinc-400 italic">🧬 <strong class="text-zinc-200 not-italic">Chat Personality Census:</strong> 48 INTPs debating segfaults at 3 AM while 76 Shadow Lurkers (XXXX) watch silently like wildlife photographers.</div>
       <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
         <div class="flex flex-wrap gap-1.5 text-xs items-center">
           <button id="view-grid-btn" class="mbti-filter px-3 py-1.5 rounded-full card active" onclick="setMbtiView('grid')">🟦 4×4 Grid (No-Scroll)</button>
@@ -401,7 +457,8 @@
     <section class="tab-pane" id="tab-8">
       <!-- Who Said It Quiz -->
       <div class="card rounded-xl p-4 mb-4">
-        <div class="flex justify-between items-center mb-2"><div class="font-bold text-sm">🎮 "Who Said It?" Mini-Game</div><div id="quiz-score" class="text-xs font-mono text-[#1db954]">Score: 0 / 0</div></div>
+        <div class="flex justify-between items-center mb-1"><div class="font-bold text-sm">🎮 "Who Said It?" Mini-Game</div><div id="quiz-score" class="text-xs font-mono text-[#1db954]">Score: 0 / 0</div></div>
+        <div class="text-[11px] text-zinc-500 italic mb-2">Prove you actually read the 64,909 messages instead of muting chat until finals week.</div>
         <div id="quiz-box" class="space-y-3 text-xs"></div>
       </div>
 
@@ -471,7 +528,10 @@
       <!-- 20-Month Deep Chronicles + Era Filters (Restored!) -->
       <div class="card rounded-xl p-4 mb-4 space-y-3">
         <div class="flex flex-wrap justify-between items-center gap-2">
-          <div class="font-bold text-sm">📜 20-Month Group Chronicles & Title Evolution</div>
+          <div>
+            <div class="font-bold text-sm">📜 20-Month Group Chronicles & Title Evolution</div>
+            <div class="text-[11px] text-zinc-500 italic">From optimistic April freshmen to "Can't Shower or Study '29" survivors.</div>
+          </div>
           <div class="flex flex-wrap gap-1 text-xs">
             <button class="era-btn px-2.5 py-1 rounded-full card active" onclick="filterEra('all',this)">All</button>
             <button class="era-btn px-2.5 py-1 rounded-full card" onclick="filterEra('era1',this)">🌱 Summer '25</button>
@@ -487,27 +547,27 @@
       </div>
 
       <!-- All 14 Bot Commands -->
-      <div class="card rounded-xl p-4"><div class="font-bold text-sm mb-3">🤖 Complete Bot Command Codex (All 14)</div><div id="codex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div></div>
+      <div class="card rounded-xl p-4"><div class="font-bold text-sm">🤖 Complete Bot Command Codex (All 14)</div><div class="text-[11px] text-zinc-500 italic mb-3">14 sacred spells spammed whenever a prof curve or Hans email drops.</div><div id="codex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div></div>
     </section>
 
     <!-- ==================== TAB 9: POLLS, PINS & BELOVED/TRAGIC MSGS ==================== -->
     <section class="tab-pane" id="tab-9">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">🗳️ Poll Hall of Fame (61 Polls)</div><div id="polls-list" class="space-y-2.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🗳️ Poll Hall of Fame (61 Polls)</div><div class="text-[11px] text-zinc-500 italic mb-2.5">Emergency democracy whenever nobody knows the syllabus deadline</div><div id="polls-list" class="space-y-2.5 text-xs"></div></div>
         <div class="space-y-3">
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📢 Top Forwarded Channels</div><div id="channels-list" class="space-y-1 text-xs"></div></div>
-          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔗 Top Shared Domains</div><div id="domains-list" class="space-y-1 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">📢 Top Forwarded Channels</div><div class="text-[11px] text-zinc-500 italic mb-2">NU insider tea + meme smuggling pipelines</div><div id="channels-list" class="space-y-1 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🔗 Top Shared Domains</div><div class="text-[11px] text-zinc-500 italic mb-2">GitHub, GPT, and Google Forms fighting for our GPA</div><div id="domains-list" class="space-y-1 text-xs"></div></div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📌 Pin Graveyard (Recent of 71 Pins)</div><div id="pins-list" class="space-y-1.5 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📚 Study Resources Shared</div><div id="study-urls-list" class="space-y-1.5 text-xs break-all"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">📌 Pin Graveyard (Recent of 71 Pins)</div><div class="text-[11px] text-zinc-500 italic mb-2">Important announcements immediately buried under 300 "кст" messages</div><div id="pins-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">📚 Study Resources Shared</div><div class="text-[11px] text-zinc-500 italic mb-2">The legendary shared notes & mock tests that carried entire sections</div><div id="study-urls-list" class="space-y-1.5 text-xs break-all"></div></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">💖 Most Beloved Messages</div><div id="beloved-list" class="space-y-2 text-xs"></div></div>
-        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">💀 Most Tragic / Controversial (👎/😭)</div><div id="tragic-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">💖 Most Beloved Messages</div><div class="text-[11px] text-zinc-500 italic mb-2.5">Rare unity moments where all 255 sharks hit ❤️</div><div id="beloved-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">💀 Most Tragic / Controversial (👎/😭)</div><div class="text-[11px] text-zinc-500 italic mb-2.5">Statements that instantly sent chat reactions into orbit</div><div id="tragic-list" class="space-y-2 text-xs"></div></div>
       </div>
     </section>
 
@@ -573,15 +633,87 @@
       return { name: 'Plankton (Too Obvious) 🦐', color: 'text-amber-300', bg: 'bg-amber-500/20 border-amber-400', sq: '🟨' };
     }
     function oceanGradient(depth) {
-      if (depth >= 4800) return 'linear-gradient(180deg, #0b0724 0%, #1e0b36 55%, #050311 100%)';
-      if (depth >= 2600) return 'linear-gradient(180deg, #061830 0%, #0d1338 55%, #04091b 100%)';
-      if (depth >= 1000) return 'linear-gradient(180deg, #083344 0%, #0a2240 60%, #051126 100%)';
-      return 'linear-gradient(180deg, rgba(14,116,144,0.65) 0%, rgba(8,47,73,0.92) 100%)';
+      if (depth >= 4800) return 'linear-gradient(180deg, #0b0724 0%, #160932 55%, #04020d 100%)';
+      if (depth >= 2600) return 'linear-gradient(180deg, #061830 0%, #0b1438 55%, #030714 100%)';
+      if (depth >= 1000) return 'linear-gradient(180deg, #083344 0%, #08203c 60%, #040f22 100%)';
+      return 'linear-gradient(180deg, #0e4f73 0%, #093556 48%, #051e34 100%)';
     }
     function bubblesHtml() {
-      return [10,22,38,54,68,82,91].map((left, i) =>
-        `<span class="bubble" style="left:${left}%;width:${6+(i%3)*5}px;height:${6+(i%3)*5}px;animation-duration:${4+(i%4)*1.4}s;animation-delay:-${i*0.9}s"></span>`
+      return [45,48,51,47,53,24,76].map((left, i) =>
+        `<span class="bubble" style="left:${left}%;width:${5+(i%3)*3}px;height:${5+(i%3)*3}px;animation-duration:${3.2+(i%4)*1.1}s;animation-delay:-${i*0.65}s"></span>`
       ).join('');
+    }
+    function krWaterDecorHtml(depth) {
+      const rayOpacity = depth >= 2800 ? 0.05 : depth >= 1200 ? 0.14 : 0.28;
+      const fishSvg = `<svg width="22" height="11" viewBox="0 0 22 11"><rect x="6" y="3" width="9" height="5" fill="#06111c"/><rect x="8" y="1" width="5" height="9" fill="#06111c"/><rect x="15" y="4" width="3" height="3" fill="#06111c"/><rect x="1" y="2" width="4" height="2" fill="#06111c"/><rect x="1" y="7" width="4" height="2" fill="#06111c"/><rect x="16" y="4" width="1.5" height="1.5" fill="#38bdf8"/></svg>`;
+      const fishRows = [
+        { top: '26%', dur: 16, delay: -3, cls: 'kr-fish' },
+        { top: '39%', dur: 21, delay: -11, cls: 'kr-fish-l' },
+        { top: '53%', dur: 14, delay: -7, cls: 'kr-fish' },
+        { top: '66%', dur: 19, delay: -14, cls: 'kr-fish-l' },
+        { top: '76%', dur: 24, delay: -5, cls: 'kr-fish' },
+      ];
+      return `
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div style="opacity:${rayOpacity};transition:opacity 0.7s">
+            <div class="kr-ray" style="left:12%;animation-delay:0s"></div>
+            <div class="kr-ray" style="left:36%;width:95px;animation-delay:-1.6s"></div>
+            <div class="kr-ray" style="left:64%;width:65px;animation-delay:-2.9s"></div>
+          </div>
+          ${fishRows.map(f => `<div class="${f.cls}" style="top:${f.top};animation-duration:${f.dur}s;animation-delay:${f.delay}s">${fishSvg}</div>`).join('')}
+        </div>`;
+    }
+    function krTopHudHtml(idx, totalDepth, totalPts, results) {
+      const surface = totalDepth < 900;
+      const sqs = Array.from({ length: 7 }, (_, i) => {
+        if (i < results.length) {
+          const r = results[i];
+          const bg = r.depth >= 920 ? 'bg-fuchsia-500 border-fuchsia-300' : r.depth >= 750 ? 'bg-cyan-400 border-cyan-200' : r.depth >= 500 ? 'bg-emerald-400 border-emerald-200' : r.depth > 0 ? 'bg-amber-400 border-amber-200' : 'bg-rose-500 border-rose-300';
+          return `<span class="w-3.5 h-3.5 rounded-[2px] border ${bg} inline-block"></span>`;
+        }
+        if (i === idx) {
+          return `<span class="w-3.5 h-3.5 rounded-[2px] border-2 border-[#f43f5e] bg-[#161b26] inline-flex items-center justify-center"><span class="w-1.5 h-1.5 bg-[#f43f5e] animate-pulse"></span></span>`;
+        }
+        return `<span class="w-3.5 h-3.5 rounded-[2px] border border-slate-600 bg-[#161b26] inline-block"></span>`;
+      }).join('');
+      return `
+        <div id="kr-sky-band" class="relative z-20 transition-all duration-700 ${surface ? 'bg-[#dceef8] text-slate-700' : 'bg-black/35 text-cyan-200'}">
+          <div class="flex justify-between items-start px-3 sm:px-4 pt-3 pb-1.5 gap-2">
+            <div class="kr-pixel-box rounded px-2.5 sm:px-3 py-1.5 min-w-[78px] sm:min-w-[92px]">
+              <div class="text-[9px] font-mono uppercase tracking-widest text-slate-400">DEPTH</div>
+              <div id="kr-depth-readout" class="font-mono font-black text-sm sm:text-base text-cyan-300">${totalDepth.toLocaleString()}m</div>
+            </div>
+            <div class="flex flex-col items-center pt-1">
+              <div class="flex items-center gap-1">${sqs}</div>
+              <div class="text-[10px] font-mono tracking-wider uppercase mt-1 ${surface ? 'text-slate-600' : 'text-cyan-200/80'} font-bold">
+                ${idx < 7 ? `PROMPT ${idx + 1} OF 7` : 'DIVE COMPLETE'}
+              </div>
+            </div>
+            <div class="kr-pixel-box rounded px-2.5 sm:px-3 py-1.5 min-w-[72px] sm:min-w-[86px] text-right">
+              <div class="text-[9px] font-mono uppercase tracking-widest text-slate-400">SCORE</div>
+              <div id="kr-score-readout" class="font-mono font-black text-sm sm:text-base text-[#f43f5e]">${totalPts.toLocaleString()}</div>
+            </div>
+          </div>
+          <div id="kr-surface-row" class="transition-all duration-700 overflow-hidden ${surface ? 'max-h-14 opacity-100' : 'max-h-0 opacity-0'}">
+            <div class="relative h-9 w-full">
+              <!-- Pixel Tugboat on Left -->
+              <svg class="kr-boat absolute left-2 sm:left-4 bottom-1 w-20 h-9" viewBox="0 0 80 36" fill="none">
+                <rect x="6" y="16" width="54" height="6" fill="#0d1b2a"/>
+                <rect x="10" y="22" width="46" height="8" fill="#0d1b2a"/>
+                <rect x="14" y="30" width="38" height="4" fill="#0d1b2a"/>
+                <rect x="18" y="6" width="16" height="10" fill="#1b263b"/>
+                <rect x="21" y="9" width="4" height="4" fill="#7dd3fc"/>
+                <rect x="27" y="9" width="4" height="4" fill="#7dd3fc"/>
+                <rect x="38" y="2" width="6" height="14" fill="#0d1b2a"/>
+                <rect x="60" y="13" width="10" height="4" fill="#0d1b2a"/>
+              </svg>
+              <svg class="absolute bottom-0 left-0 w-full h-3" preserveAspectRatio="none" viewBox="0 0 400 12">
+                <path d="M0 6 Q 25 0, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6 L 400 12 L 0 12 Z" fill="#0e4f73"/>
+                <path d="M0 6 Q 25 0, 50 6 T 100 6 T 150 6 T 200 6 T 250 6 T 300 6 T 350 6 T 400 6" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.6"/>
+              </svg>
+            </div>
+          </div>
+        </div>`;
     }
     function depthGaugeHtml(depth) {
       const pct = Math.min(100, Math.round((depth / 7000) * 100));
@@ -613,22 +745,27 @@
       const stage = document.getElementById('kr-stage');
       stage.style.background = oceanGradient(0);
       stage.innerHTML = `
-        ${bubblesHtml()}
-        <div class="relative z-10 text-center py-4 space-y-3">
-          <div class="inline-block text-5xl sub-bob">🦐🤿</div>
-          <div class="text-xl font-black text-white">Dive Into the Can't Shower '29 Trench</div>
-          <div class="text-xs text-cyan-100/90 max-w-md mx-auto leading-relaxed">
-            <strong>7 prompts • 25 seconds each.</strong> Type a real chat answer. Common answers (like <em>Astolfo</em> or <em>Ardak</em>) keep you floating as <strong>Plankton 🦐</strong>. Deep cuts sink you down to <strong>7,000m</strong>!
-          </div>
-          <div class="grid grid-cols-4 gap-1.5 max-w-md mx-auto text-[10px] font-mono pt-1">
-            <div class="p-1.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300">🦐 Plankton<br>150–490m</div>
-            <div class="p-1.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">🌊 Twilight<br>500–740m</div>
-            <div class="p-1.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">🦑 Abyss<br>750–910m</div>
-            <div class="p-1.5 rounded bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-300">💎 CS29rillion<br>920–1000m</div>
-          </div>
-          <div class="flex flex-wrap justify-center gap-2 pt-2">
-            <button onclick="startKrillion('daily')" class="min-h-[44px] px-5 py-2 rounded-full bg-[#1db954] hover:bg-[#1ed760] text-black font-bold text-xs shadow-lg">📅 Start Daily Dive (${today})</button>
-            <button onclick="startKrillion('practice')" class="min-h-[44px] px-5 py-2 rounded-full bg-black/50 hover:bg-black/70 border border-cyan-400/40 text-white font-bold text-xs">♾️ Endless Practice</button>
+        ${krTopHudHtml(0, 0, 0, [])}
+        <div class="relative flex-1 flex flex-col justify-center items-center px-4 py-6">
+          ${krWaterDecorHtml(0)}
+          ${bubblesHtml()}
+          <div class="relative z-10 kr-pixel-box rounded-lg p-4 sm:p-5 max-w-md w-full text-center space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-[#f43f5e] font-bold">CS29RILLION • DEEP CHAT TRENCH</div>
+            <div class="text-lg sm:text-xl font-black font-mono text-white">Dive Into Can't Shower '29</div>
+            <div class="text-xs text-slate-300 leading-relaxed">
+              <strong>7 prompts • 25s each.</strong> Common answers (like <em>Astolfo</em> or <em>Ardak</em>) float near the boat as <strong>Plankton 🦐</strong>. Deep cuts sink to <strong>7,000m</strong>!
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] font-mono pt-1">
+              <div class="p-1.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300">🦐 Plankton<br>150–490m</div>
+              <div class="p-1.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">🌊 Twilight<br>500–740m</div>
+              <div class="p-1.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">🦑 Abyss<br>750–910m</div>
+              <div class="p-1.5 rounded bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-300">💎 Rare<br>920–1000m</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button onclick="startKrillion('daily')" class="min-h-[44px] px-5 py-2 rounded bg-[#f43f5e] hover:bg-[#fb7185] text-white font-black font-mono text-xs shadow-[0_3px_0_#9f1239]">START DAILY DIVE</button>
+              <button onclick="startKrillion('practice')" class="min-h-[44px] px-4 py-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold font-mono text-xs">♾️ PRACTICE</button>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500">Seeded Daily: ${today}</div>
           </div>
         </div>`;
     }
@@ -643,38 +780,40 @@
       const p = krState.prompts[krState.idx];
       krState.timeLeft = 25;
       const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
+      const totalPts = krState.results.reduce((s, r) => s + (r.pts || 0), 0);
       const stage = document.getElementById('kr-stage');
       stage.style.background = oceanGradient(totalDepth);
-      const R = 18, C = 2 * Math.PI * R;
+      const R = 17, C = 2 * Math.PI * R;
       stage.innerHTML = `
-        ${bubblesHtml()}
-        <div class="relative z-10 space-y-3">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-mono px-2 py-0.5 rounded bg-black/40 text-cyan-200">${krState.mode === 'daily' ? '📅 DAILY' : '♾️ PRACTICE'} • ${krState.idx + 1}/7</span>
-            <div class="flex items-center gap-2">
-              <div class="relative w-11 h-11 flex items-center justify-center">
-                <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
-                  <circle id="kr-ring" cx="22" cy="22" r="${R}" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.95s linear,stroke 0.3s"/>
-                </svg>
-                <span id="kr-sec" class="absolute text-xs font-mono font-black text-white">25</span>
+        ${krTopHudHtml(krState.idx, totalDepth, totalPts, krState.results)}
+        <div class="relative flex-1 flex flex-col justify-between px-3 sm:px-5 pt-4 pb-2 min-h-[280px]">
+          ${krWaterDecorHtml(totalDepth)}
+          ${bubblesHtml()}
+          <div class="relative z-10 space-y-3 my-auto pb-4">
+            <div class="kr-pixel-box rounded-lg px-4 py-3.5 sm:px-6 sm:py-4 max-w-lg mx-auto text-center">
+              <div class="flex justify-center items-center gap-2 text-[10px] font-mono tracking-widest uppercase">
+                <span class="text-[#f43f5e] font-black">PROMPT ${krState.idx + 1} OF 7</span>
+                <span class="text-slate-500">• ${krState.mode === 'daily' ? 'DAILY' : 'PRACTICE'}</span>
               </div>
-              <div class="text-right">
-                <div class="text-[10px] text-cyan-200/70 uppercase font-mono">Depth</div>
-                <div id="kr-depth-readout" class="font-mono font-black text-sm text-cyan-300">${totalDepth.toLocaleString()}m</div>
-              </div>
+              <div class="text-base sm:text-xl font-black font-mono text-white leading-snug mt-1.5">${p.prompt}</div>
+              <div class="text-[11px] font-mono text-slate-400 mt-1.5">▼ rarer answers sink deeper ▼</div>
+              <div class="text-[11px] text-cyan-300/80 mt-1">💡 ${p.hint}</div>
             </div>
+            <div id="kr-feedback" class="hidden max-w-lg mx-auto"></div>
           </div>
-          ${depthGaugeHtml(totalDepth)}
-          <div class="py-1.5">
-            <div class="text-base sm:text-xl font-black text-white leading-snug">${p.prompt}</div>
-            <div class="text-xs text-cyan-200/80 mt-1">💡 ${p.hint}</div>
-          </div>
-          <form onsubmit="event.preventDefault();submitKrAnswer()" class="flex flex-col sm:flex-row gap-2">
-            <input id="kr-input" type="text" autocomplete="off" placeholder="Type any real chat answer..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/55 border border-cyan-400/40 text-white placeholder-cyan-200/40 focus:outline-none focus:border-cyan-300" />
-            <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-[#1db954] hover:brightness-110 text-black font-black text-xs shadow-lg">Dive ↓</button>
+        </div>
+        <div class="relative z-20 bg-[#050b14]/90 border-t border-white/10 px-3 sm:px-4 py-2.5">
+          <form onsubmit="event.preventDefault();submitKrAnswer()" class="flex items-center gap-2 max-w-2xl mx-auto">
+            <div class="relative w-10 h-10 shrink-0 flex items-center justify-center">
+              <svg class="w-10 h-10 -rotate-90" viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="${R}" fill="rgba(15,23,42,0.9)" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"/>
+                <circle id="kr-ring" cx="21" cy="21" r="${R}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.95s linear,stroke 0.3s"/>
+              </svg>
+              <span id="kr-sec" class="absolute text-xs font-mono font-black text-cyan-300">25</span>
+            </div>
+            <input id="kr-input" type="text" autocomplete="off" placeholder="type any real chat answer..." class="flex-1 min-w-0 px-3 py-2 rounded bg-[#0d131f] border-2 border-slate-500/80 font-mono text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300" />
+            <button id="kr-dive-btn" type="submit" class="min-h-[42px] px-4 sm:px-5 py-2 rounded bg-[#f43f5e] hover:bg-[#fb7185] text-white font-black font-mono text-xs sm:text-sm tracking-wider shadow-[0_3px_0_#9f1239] active:translate-y-0.5 shrink-0">DIVE</button>
           </form>
-          <div id="kr-feedback" class="hidden"></div>
         </div>`;
       setTimeout(() => { const inp = document.getElementById('kr-input'); if (inp) inp.focus(); }, 50);
       krState.timerId = setInterval(() => {
@@ -692,6 +831,8 @@
     function submitKrAnswer(timedOut = false) {
       clearInterval(krState.timerId);
       const inp = document.getElementById('kr-input');
+      const btn = document.getElementById('kr-dive-btn');
+      if (inp && inp.disabled) return;
       const raw = timedOut ? '' : (inp ? inp.value : '');
       const q = normAns(raw);
       const p = krState.prompts[krState.idx];
@@ -701,52 +842,68 @@
           || (q.length >= 4 ? p.answers.find(a => a.aliases.some(al => normAns(al).includes(q) || q.includes(normAns(al)))) : null);
       }
       const prevDepth = krState.results.reduce((s, r) => s + r.depth, 0);
+      const prevPts = krState.results.reduce((s, r) => s + (r.pts || 0), 0);
       const pts = match ? match.pts : 0;
       const depth = pts * 10;
       const newDepth = prevDepth + depth;
+      const newPts = prevPts + pts;
       const tier = match ? depthTier(pts) : { name: timedOut ? 'Time Up! ⏳' : 'Missed! Surface 🫧', color: 'text-rose-300', bg: 'bg-rose-500/20 border-rose-400', sq: '🟥' };
-      krState.results.push({ prompt: p.prompt, input: raw || '—', match: match ? match.label : null, cnt: match ? match.cnt : 0, depth, tier });
+      krState.results.push({ prompt: p.prompt, input: raw || '—', match: match ? match.label : null, cnt: match ? match.cnt : 0, pts, depth, tier });
 
-      document.getElementById('kr-stage').style.background = oceanGradient(newDepth);
+      const stage = document.getElementById('kr-stage');
+      stage.style.background = oceanGradient(newDepth);
       animateCount(document.getElementById('kr-depth-readout'), prevDepth, newDepth, 'm');
+      animateCount(document.getElementById('kr-score-readout'), prevPts, newPts, '');
+      if (newDepth >= 900) {
+        const sr = document.getElementById('kr-surface-row');
+        if (sr) { sr.classList.remove('max-h-14','opacity-100'); sr.classList.add('max-h-0','opacity-0'); }
+        const sb = document.getElementById('kr-sky-band');
+        if (sb) { sb.classList.remove('bg-[#dceef8]','text-slate-700'); sb.classList.add('bg-black/35','text-cyan-200'); }
+      }
 
       const sampleDeep = [...p.answers].sort((a, b) => b.pts - a.pts).slice(0, 3).map(a => `${a.label} (${a.pts*10}m)`).join(', ');
       const fb = document.getElementById('kr-feedback');
-      fb.className = `p-3.5 rounded-xl border space-y-1.5 text-xs slam-in ${tier.bg}`;
+      fb.className = `kr-pixel-box p-3.5 rounded-lg border-2 space-y-1.5 text-xs slam-in ${tier.bg}`;
       fb.innerHTML = `
-        <div class="flex justify-between items-center font-black text-sm ${tier.color}">
-          <span>${tier.name}</span><span>+${depth}m</span>
+        <div class="flex justify-between items-center font-black text-sm font-mono ${tier.color}">
+          <span>${tier.name}</span><span>+${depth}m (+${pts} pts)</span>
         </div>
         <div class="text-white">${match ? `Matched <strong>${match.label}</strong> (${match.cnt}× in chat)` : `No match for "${raw || 'empty'}" — floating at surface!`}</div>
-        <div class="text-cyan-100/75">💎 Deepest answers here: ${sampleDeep}</div>
-        <button onclick="krState.idx++;renderKrPrompt()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-lg bg-[#1db954] text-black font-bold">Next Prompt →</button>`;
+        <div class="text-cyan-100/80">💎 Deepest answers here: ${sampleDeep}</div>
+        <button onclick="krState.idx++;renderKrPrompt()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded bg-[#f43f5e] hover:bg-[#fb7185] text-white font-black font-mono text-xs shadow-[0_2px_0_#9f1239]">${krState.idx >= 6 ? 'SEE FINAL DEPTH →' : 'NEXT PROMPT →'}</button>`;
       fb.classList.remove('hidden');
       if (inp) inp.disabled = true;
+      if (btn) btn.disabled = true;
     }
     function renderKrSummary() {
       const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
+      const totalPts = krState.results.reduce((s, r) => s + (r.pts || 0), 0);
       const squares = krState.results.map(r => r.tier.sq).join('');
       const today = new Date().toISOString().slice(0, 10);
       const rankTitle = totalDepth >= 5800 ? '👑 Lord of the Mariana Trench' : totalDepth >= 4500 ? '🦑 Certified Deep-Cut Scholar' : totalDepth >= 3000 ? '🌊 Twilight Zone Regular' : '🦐 Surface Plankton Tourist';
       const stage = document.getElementById('kr-stage');
       stage.style.background = oceanGradient(totalDepth);
       stage.innerHTML = `
-        ${bubblesHtml()}
-        <div class="relative z-10 space-y-3 slam-in">
-          <div class="text-center">
-            <div class="text-xs font-mono text-cyan-200/80">${krState.mode === 'daily' ? 'DAILY DIVE COMPLETE' : 'PRACTICE COMPLETE'}</div>
-            <div id="kr-final-depth" class="text-4xl sm:text-5xl font-black gradient-text font-mono mt-1">0m</div>
-            <div class="text-sm font-bold text-cyan-200 mt-0.5">${rankTitle}</div>
-            <div class="text-lg tracking-widest mt-1">${squares}</div>
+        ${krTopHudHtml(7, totalDepth, totalPts, krState.results)}
+        <div class="relative flex-1 px-4 py-5 flex flex-col justify-center">
+          ${krWaterDecorHtml(totalDepth)}
+          ${bubblesHtml()}
+          <div class="relative z-10 kr-pixel-box rounded-lg p-4 space-y-3 max-w-lg mx-auto w-full slam-in">
+            <div class="text-center">
+              <div class="text-[11px] font-mono text-[#f43f5e] font-bold tracking-widest">${krState.mode === 'daily' ? 'DAILY DIVE COMPLETE' : 'PRACTICE COMPLETE'}</div>
+              <div id="kr-final-depth" class="text-4xl sm:text-5xl font-black text-cyan-300 font-mono mt-1">0m</div>
+              <div class="text-sm font-bold text-white mt-0.5">${rankTitle}</div>
+              <div class="text-lg tracking-widest mt-1">${squares}</div>
+            </div>
+            ${depthGaugeHtml(totalDepth)}
+            <div class="space-y-1 text-xs max-h-44 overflow-y-auto">${krState.results.map((r,i)=>`<div class="flex justify-between p-2 rounded bg-black/45 border border-white/10"><span class="truncate pr-2">${i+1}. ${r.match || r.input}</span><span class="font-mono ${r.tier.color} shrink-0">${r.depth}m</span></div>`).join('')}</div>
+            <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/15">
+              <input id="kr-nick" type="text" placeholder="Your name for Leaderboard..." class="flex-1 px-3 py-2 rounded bg-[#0d131f] border border-slate-500 text-white font-mono text-xs" />
+              <button onclick="saveKrScore(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded bg-[#f43f5e] hover:bg-[#fb7185] text-white font-black font-mono text-xs">SAVE SCORE</button>
+              <button onclick="copyKrShare(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded bg-violet-600 text-white font-bold text-xs">📋 Copy</button>
+            </div>
+            <div id="kr-save-status" class="text-xs text-emerald-300 hidden"></div>
           </div>
-          ${depthGaugeHtml(totalDepth)}
-          <div class="space-y-1 text-xs max-h-48 overflow-y-auto">${krState.results.map((r,i)=>`<div class="flex justify-between p-2 rounded-lg bg-black/45 border border-white/10"><span class="truncate pr-2">${i+1}. ${r.match || r.input}</span><span class="font-mono ${r.tier.color} shrink-0">${r.depth}m</span></div>`).join('')}</div>
-          <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/15">
-            <input id="kr-nick" type="text" placeholder="Your name for Leaderboard..." class="flex-1 px-3 py-2 rounded-lg bg-black/55 border border-cyan-400/40 text-white text-xs" />
-            <button onclick="saveKrScore(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded-lg bg-[#1db954] text-black font-bold text-xs">Save to Board</button>
-            <button onclick="copyKrShare(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded-lg bg-violet-600 text-white font-bold text-xs">📋 Copy Score</button>
-          </div>
-          <div id="kr-save-status" class="text-xs text-emerald-300 hidden"></div>
         </div>`;
       animateCount(document.getElementById('kr-final-depth'), 0, totalDepth, 'm');
     }
@@ -960,38 +1117,64 @@
     document.getElementById('debates-list').innerHTML = D.debates.map(d=>`<div class="flex justify-between"><span class="truncate pr-2">${d.pair}</span><span class="font-mono text-amber-400">${d.cnt} fast replies</span></div>`).join('');
     document.getElementById('ratios-list').innerHTML = D.ratios.slice(0,3).map(r=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><strong>${r.by} (${r.reacts}⭐)</strong> ratio'd ${r.origBy} (${r.origReacts}⭐): <span class="italic text-zinc-400">"${r.text}"</span></div>`).join('');
 
-    // ==================== 5. 28 AWARDS (WITH FULL ROASTS & MEME LORE) ====================
+    // ==================== 5. 28 CLICKABLE AWARDS (TOP 10 MODAL + GROUP ROASTS) ====================
     const awards = [
-      {i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)',q:'Single-handedly raised the chat profanity curve every semester — and literally put "CSCI 231 Final Exam 07.12 15:00 Ballroom Left" in his Telegram name so nobody forgets the trauma.'},
-      {i:'🌶️',t:'Highest Swear Density',w:'youz3l',s:'18.1% of msgs',q:'Nearly 1 in 5 messages contains pure unfiltered profanity. Zero filler, 100% CSO rage.'},
-      {i:'😇',t:'Purest Soul (Literal Saint)',w:'Adilkhan D',s:'0 swears in 1,667 msgs!',q:'Survived CSCI 151, 152, CSO, and PL without dropping a single swear word. Does he even go to NU or is he an undercover TA?'},
-      {i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply',q:'Responds in 17 seconds flat — faster than Telegram delivers push notifications.'},
-      {i:'🔥',t:'Ironman Streak',w:'мейр',s:'18d streak (304 days)',q:'Showed up on 304 out of 484 days. If Telegram gave attendance grades, мейр would have a 4.0 GPA.'},
-      {i:'🌅',t:'First to Wake Up',w:D.records.firstWake,s:D.records.firstWakeCnt+' mornings',q:'Sent the very first 6–9 AM message 28 times — though knowing CS students, he probably just hadn\'t gone to sleep yet.'},
-      {i:'🦉',t:'The 3 AM Philosopher',w:'Моля',s:'180 msgs at 2–5 AM',q:'While normal humans sleep, Моля unlocks peak consciousness between 2 and 5 AM with a 38.1% unique vocabulary.'},
-      {i:'🚀',t:'Benchwarmer → MVP',w:'Astolfo the Saint',s:'508 (F25) → 2,297 (F26)',q:'Went from solid freshman helper to absolute chat main character — #1 in messages, #1 in answers, #1 reply magnet for 8 top members.'},
-      {i:'🎤',t:'Monologue King',w:'S',s:'91 msgs in a row',q:'Dropped 91 consecutive messages without letting a single soul interrupt. Enter key fighting for its life.'},
-      {i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked',q:'342 question marks. Without шыши мыши asking what\'s on the quiz, half the chat wouldn\'t know what week it is.'},
-      {i:'🎓',t:'Unpaid TA / Homework Hero',w:'Astolfo the Saint',s:'424 Qs answered',q:'Answered 424 questions for free. At this point the CS department owes him an RA stipend.'},
-      {i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 ALL-CAPS outbursts',q:'Brought us the iconic 22⭐ no-AI pledge: "ANDDDD if BY ANYY CHANCEEE someeeoneee sees this my name is Aldiyar B."'},
-      {i:'😂',t:'Chief Laugh Track',w:'Eldorado',s:'71 laughing msgs',q:'Plus 192 stickers and 765 reactions given — basically the studio audience keeping the chat from turning into a funeral.'},
-      {i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous',q:'Chaotic, loud, double-texts 1,533×, drops 58 crying emojis, yet still remembers to say спасибо & рахмет.'},
-      {i:'✏️',t:'Perfectionist (Edits)',w:'Astolfo the Saint',s:'826 edited msgs',q:'826 edits — cannot sleep peacefully if there is a missing comma in a shitpost.'},
-      {i:'🕰️',t:'Edit of Shame',w:'Serik',s:'4,790 hrs (~200d) later!',q:'Went back 6.5 MONTHS later to edit a single message from Aug 2025. What were you covering up, bro?'},
-      {i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg',q:'Writes full, punctuated WCS-grade paragraphs while everyone else communicates in "пон", "ага", and "бля".'},
-      {i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091m)',q:'Maximum chaos per byte. Drops a 2-word meme, hands out 784 reactions, and leaves.'},
-      {i:'👯',t:'Serial Double-Texter',w:"nuri's leka",s:'1,533 double-texts',q:'Why send 1 clean paragraph when you can turn one thought into 8 consecutive Telegram pings?'},
-      {i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 media items',q:'Carrying the group\'s photo, meme, and sticker economy on her back (167 photos + 153 stickers!).'},
-      {i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent',q:'Mostly 🌟 (229) and 🐈 (222) energy — allergic to replying with plain text.'},
-      {i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs',q:'Emotional barometer of the chat whenever midterm grades or live grading rules drop.'},
-      {i:'📖',t:'Walking Dictionary',w:'Astolfo the Saint',s:'6,763 unique words',q:'Used 6,763 distinct words across Russian, English, Kazakh, and C++ stack traces.'},
-      {i:'🏖️',t:'No-Grass Weekend Tie',w:'S & мейр',s:'420 weekend msgs each',q:'Exact 420-420 tie on Saturdays & Sundays. Touching grass was never on the syllabus.'},
-      {i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops',q:'Uses Telegram like a live compiler, pasting C/Python blocks and 27 study links for everyone.'},
-      {i:'🪞',t:'Self-Reply Podcaster',w:'Моля',s:'253 replies to self',q:'Replied to her own messages 253 times — running a full solo podcast in the chat.'},
-      {i:'🤣',t:'Keyboard Smash (Laugh)',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах',q:'Keyboard took permanent structural damage from a single laugh.'},
-      {i:'😱',t:'Keyboard Smash (Scream)',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа',q:'Pure unfiltered primal scream preserved forever in JSON.'},
+      {k:'sailor',i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)',q:'Single-handedly pushed the chat swear rate up every semester — and literally put "CSCI 231 Final Exam 07.12 15:00 Ballroom Left" in his Telegram name so nobody forgets the pain.'},
+      {k:'swear_rate',i:'🌶️',t:'Highest Swear Density',w:'youz3l',s:'18.1% of msgs',q:'Nearly 1 in 5 messages contains pure unfiltered profanity. Zero sugarcoating, 100% Hashim Ali / CSO stress response.'},
+      {k:'purest',i:'😇',t:'Purest Soul (Literal Saint)',w:'Adilkhan D',s:'0 swears in 1,667 msgs!',q:'Survived CSCI 151, 152, CSO, and PL without dropping a single swear word. Are we sure Adilkhan isn\'t an undercover CS TA watching us?'},
+      {k:'fastest',i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply',q:'Responds in 17 seconds flat — faster than Telegram sends notifications. Definitely had chat open on split-screen during lectures.'},
+      {k:'streak',i:'🔥',t:'Ironman Streak',w:'мейр',s:'18d streak (304 days)',q:'Showed up on 304 of 484 days. If Ben Tyler gave attendance points for Telegram, мейр would graduate summa cum laude.'},
+      {k:'wake',i:'🌅',t:'First to Wake Up',w:D.records.firstWake,s:D.records.firstWakeCnt+' mornings',q:'Sent the very first 6–9 AM message 28 times — though knowing Can\'t shower \'29, half of those were probably pre-sleep 6 AM lab submissions.'},
+      {k:'owl',i:'🦉',t:'The 3 AM Philosopher',w:'Моля',s:'180 msgs at 2–5 AM',q:'Casually scouts Spring profs at 3 AM, pitches 4:09 AM pizza parties, and announced "файнал битти гой... се енди уйыктаса болады" at 5:00 AM sharp. Sleep schedule? Never met her.'},
+      {k:'improved',i:'🚀',t:'Benchwarmer → MVP',w:'Astolfo the Saint',s:'508 (F25) → 2,297 (F26)',q:'Went from solid freshman helper to supreme chat overlord — #1 in messages, #1 in answers, and #1 reply magnet for 8 top members.'},
+      {k:'monologue',i:'🎤',t:'Monologue King',w:'S',s:'91 msgs in a row',q:'Dropped 91 consecutive messages without letting a single soul interrupt. Enter key fighting for its life while talking straight to the void.'},
+      {k:'questions',i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked',q:'342 question marks. Without шыши мыши asking what\'s on the quiz or if grades are out, half of CS \'29 would miss every midterm.'},
+      {k:'answers',i:'🎓',t:'Unpaid TA / Homework Hero',w:'Astolfo the Saint',s:'424 Qs answered',q:'Answered 424 questions for free. Between Astolfo and orph\'s 37⭐ notes, the CS department owes them both an RA salary.'},
+      {k:'caps',i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 ALL-CAPS outbursts',q:'Brought us the legendary 22⭐ no-AI pledge: "ANDDDD if BY ANYY CHANCEEE someeeoneee from their teams sees this my name is Aldiyar B."'},
+      {k:'laugh',i:'😂',t:'Chief Laugh Track',w:'Eldorado',s:'71 laughing msgs',q:'Plus 192 stickers and 765 reactions given — basically the studio audience keeping the chat from turning into a CSO funeral.'},
+      {k:'thanks',i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous',q:'Chaotic, loud, double-texts 1,533×, drops 58 crying emojis, yet still remembers her manners with спасибо & рахмет.'},
+      {k:'edits',i:'✏️',t:'Perfectionist (Edits)',w:'Astolfo the Saint',s:'826 edited msgs',q:'826 edits — refuses to let a single typo survive in the JSON export, even at 5 AM.'},
+      {k:'edit_shame',i:'🕰️',t:'Edit of Shame',w:'Serik',s:'4,790 hrs (~200d) later!',q:'Went back 6.5 MONTHS later to edit a message from Aug 2025 ("на вид такой же как человеческий"). What were you hiding, bro?'},
+      {k:'essay',i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg',q:'Writes full, punctuated WCS-grade paragraphs while everyone else communicates in "пон", "ага", and "/ardak_kuyrdak".'},
+      {k:'oneliner',i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091m)',q:'Maximum chaos per byte. Drops a 2-word meme, hands out 784 reactions, and vanishes back into the shadows.'},
+      {k:'double',i:'👯',t:'Serial Double-Texter',w:"nuri's leka",s:'1,533 double-texts',q:'Why send 1 clean message when you can split a single thought into 8 consecutive Telegram notifications?'},
+      {k:'media',i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 media items',q:'Carrying the group\'s photo, meme, and sticker gallery on her back (167 photos + 153 stickers!).'},
+      {k:'sticker',i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent',q:'Mostly 🌟 (229) and 🐈 (222) energy — physically incapable of replying without a cat sticker.'},
+      {k:'sad',i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs',q:'Emotional barometer of Can\'t shower \'29 whenever midterm curves or Asset similarity checks drop.'},
+      {k:'vocab',i:'📖',t:'Walking Dictionary',w:'Astolfo the Saint',s:'6,763 unique words',q:'Used 6,763 distinct words across Russian, English, Kazakh, C++ segfaults, and Hans quotes.'},
+      {k:'weekend',i:'🏖️',t:'No-Grass Weekend Tie',w:'S & мейр',s:'420 weekend msgs each',q:'Exact 420-420 tie on Saturdays & Sundays. Touching grass was clearly not a graduation requirement.'},
+      {k:'code',i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops',q:'Uses Telegram like CLion, pasting raw C/Python snippets plus 27 study links to rescue classmates before lab deadlines.'},
+      {k:'self_rep',i:'🪞',t:'Self-Reply Podcaster',w:'Моля',s:'253 replies to self',q:'Replied to her own messages 253 times — running a full solo late-night podcast inside the reply thread.'},
+      {k:'smash_laugh',i:'🤣',t:'Keyboard Smash (Laugh)',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах',q:'Keyboard took permanent structural damage from a single laugh — literally 20+ consecutive хахах characters.'},
+      {k:'smash_aaa',i:'😱',t:'Keyboard Smash (Scream)',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа',q:'Pure unfiltered primal scream preserved forever in Telegram history.'},
     ];
-    document.getElementById('awards-grid').innerHTML = awards.map(a=>`<div class="card rounded-xl p-3.5 text-center flex flex-col justify-between"><div><div class="text-2xl">${a.i}</div><div class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">${a.t}</div><div class="font-bold text-sm text-[#1db954] mt-0.5">${a.w}</div><div class="text-xs font-mono text-zinc-300">${a.s}</div></div><div class="text-[11px] text-zinc-300/90 italic mt-2 pt-2 border-t border-zinc-800/80 leading-relaxed">${a.q}</div></div>`).join('');
+    function openAwardModal(k) {
+      const a = awards.find(x => x.k === k);
+      const list = (D.awardLeaders && D.awardLeaders[k]) || [];
+      if (!a) return;
+      document.getElementById('aw-modal-icon').textContent = a.i;
+      document.getElementById('aw-modal-title').textContent = a.t;
+      document.getElementById('aw-modal-sub').textContent = `Winner: ${a.w} • ${a.s}`;
+      document.getElementById('aw-modal-roast').textContent = a.q;
+      document.getElementById('aw-modal-list').innerHTML = list.map((item, idx) => `
+        <div class="flex justify-between items-center p-2 rounded-lg bg-zinc-900/90 border border-zinc-800">
+          <span class="truncate pr-2"><span class="font-mono text-zinc-400 mr-1.5">${idx<3?['🥇','🥈','🥉'][idx]:(idx+1)+'.'}</span><strong>${item.name}</strong></span>
+          <span class="font-mono text-cyan-300 shrink-0">${item.val}</span>
+        </div>`).join('');
+      document.getElementById('award-modal').classList.remove('hidden');
+    }
+    function closeAwardModal() { document.getElementById('award-modal').classList.add('hidden'); }
+    document.getElementById('awards-grid').innerHTML = awards.map(a=>`
+      <div onclick="openAwardModal('${a.k}')" class="cursor-pointer card hover:border-[#1db954] rounded-xl p-3.5 text-center flex flex-col justify-between transition">
+        <div>
+          <div class="text-2xl">${a.i}</div>
+          <div class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">${a.t}</div>
+          <div class="font-bold text-sm text-[#1db954] mt-0.5">${a.w}</div>
+          <div class="text-xs font-mono text-zinc-300">${a.s}</div>
+        </div>
+        <div class="text-[11px] text-zinc-300/90 italic mt-2 pt-2 border-t border-zinc-800/80 leading-relaxed">${a.q}</div>
+        <div class="text-[10px] font-mono text-cyan-400 mt-2">Tap for Top 10 →</div>
+      </div>`).join('');
 
     // ==================== 6. PROFS & COURSES (MEME-Y DETAILS) ====================
     const profExtras = {
