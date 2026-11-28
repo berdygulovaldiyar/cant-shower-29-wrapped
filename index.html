@@ -51,6 +51,33 @@
     .lore-node { cursor: pointer; transition: filter 0.15s ease; }
     .lore-node:hover { filter: brightness(1.22); }
     .story-bar { transition: width 0.25s ease; }
+    @keyframes floatUp {
+      0% { transform: translateY(100%) scale(0.7); opacity: 0; }
+      25% { opacity: 0.45; }
+      100% { transform: translateY(-280px) scale(1.2); opacity: 0; }
+    }
+    @keyframes subBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes slamIn {
+      0% { transform: scale(1.6) rotate(-4deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes slideFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .bubble { position: absolute; bottom: -16px; border-radius: 9999px; background: rgba(103, 232, 249, 0.25); pointer-events: none; animation: floatUp linear infinite; }
+    .sub-bob { animation: subBob 2.6s ease-in-out infinite; }
+    .slam-in { animation: slamIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .story-in { animation: slideFadeUp 0.5s ease-out forwards; }
+    .wave-bar { animation: waveBar 0.9s ease-in-out infinite; transform-origin: bottom; }
     /* Prevent iOS Safari auto-zoom on inputs (<16px) */
     @media (max-width: 639px) {
       input, select, textarea { font-size: 16px !important; }
@@ -111,8 +138,8 @@
             </div>
           </div>
 
-          <!-- Game Stage -->
-          <div id="kr-stage" class="rounded-xl bg-black/45 border border-zinc-800 p-4 space-y-3">
+          <!-- Game Stage (Krillion Deep-Sea Tank) -->
+          <div id="kr-stage" class="relative overflow-hidden rounded-xl border border-cyan-500/30 p-4 sm:p-5 space-y-3 transition-all duration-700" style="background: linear-gradient(180deg, rgba(8,51,68,0.85) 0%, rgba(7,24,46,0.95) 100%);">
             <!-- Initial / Active / Summary rendered by JS -->
           </div>
         </div>
@@ -491,9 +518,10 @@
     <div class="max-w-md w-full space-y-4">
       <div class="flex gap-1" id="story-bars"></div>
       <div id="story-card" class="rounded-2xl p-6 min-h-[340px] flex flex-col justify-between text-white shadow-2xl"></div>
-      <div class="flex justify-between items-center text-xs">
+      <div class="flex justify-between items-center text-xs gap-2">
         <button onclick="prevStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">← Prev</button>
-        <button onclick="closeStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
+        <button id="story-pause-btn" onclick="toggleStoryPause()" class="min-h-[40px] px-3 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">⏸ Pause</button>
+        <button onclick="closeStory()" class="min-h-[40px] px-3 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
         <button onclick="nextStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-[#1db954] text-black font-bold">Next →</button>
       </div>
     </div>
@@ -539,24 +567,68 @@
       return (s || '').toLowerCase().trim().replace(/^[/@]+/, '').replace(/\s+/g, ' ');
     }
     function depthTier(pts) {
-      if (pts >= 92) return { name: 'One in a CS29rillion 💎', color: 'text-fuchsia-400', sq: '🟪' };
-      if (pts >= 75) return { name: 'Abyssal Deep Cut 🦑', color: 'text-cyan-400', sq: '🟦' };
-      if (pts >= 50) return { name: 'Twilight Zone 🌊', color: 'text-emerald-400', sq: '🟩' };
-      return { name: 'Plankton (Too Obvious) 🦐', color: 'text-amber-400', sq: '🟨' };
+      if (pts >= 92) return { name: 'One in a CS29rillion 💎', color: 'text-fuchsia-300', bg: 'bg-fuchsia-500/20 border-fuchsia-400', sq: '🟪' };
+      if (pts >= 75) return { name: 'Abyssal Deep Cut 🦑', color: 'text-cyan-300', bg: 'bg-cyan-500/20 border-cyan-400', sq: '🟦' };
+      if (pts >= 50) return { name: 'Twilight Zone 🌊', color: 'text-emerald-300', bg: 'bg-emerald-500/20 border-emerald-400', sq: '🟩' };
+      return { name: 'Plankton (Too Obvious) 🦐', color: 'text-amber-300', bg: 'bg-amber-500/20 border-amber-400', sq: '🟨' };
+    }
+    function oceanGradient(depth) {
+      if (depth >= 4800) return 'linear-gradient(180deg, #0b0724 0%, #1e0b36 55%, #050311 100%)';
+      if (depth >= 2600) return 'linear-gradient(180deg, #061830 0%, #0d1338 55%, #04091b 100%)';
+      if (depth >= 1000) return 'linear-gradient(180deg, #083344 0%, #0a2240 60%, #051126 100%)';
+      return 'linear-gradient(180deg, rgba(14,116,144,0.65) 0%, rgba(8,47,73,0.92) 100%)';
+    }
+    function bubblesHtml() {
+      return [10,22,38,54,68,82,91].map((left, i) =>
+        `<span class="bubble" style="left:${left}%;width:${6+(i%3)*5}px;height:${6+(i%3)*5}px;animation-duration:${4+(i%4)*1.4}s;animation-delay:-${i*0.9}s"></span>`
+      ).join('');
+    }
+    function depthGaugeHtml(depth) {
+      const pct = Math.min(100, Math.round((depth / 7000) * 100));
+      return `
+        <div class="space-y-1">
+          <div class="flex justify-between text-[10px] font-mono text-cyan-200/80">
+            <span>0m Surface</span><span>2,000m Twilight</span><span>4,500m Abyss</span><span>7,000m Trench 💎</span>
+          </div>
+          <div class="relative w-full h-3 rounded-full bg-black/50 border border-cyan-500/30 overflow-visible">
+            <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 transition-all duration-700" style="width:${pct}%"></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-sm sub-bob transition-all duration-700" style="left:${Math.max(4, Math.min(96, pct))}%">🤿</div>
+          </div>
+        </div>`;
+    }
+    function animateCount(el, from, to, suffix = '') {
+      if (!el) return;
+      const start = performance.now(), dur = 550;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(from + (to - from) * eased).toLocaleString() + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     }
     function renderKrIntro() {
       clearInterval(krState.timerId);
       const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('kr-stage').innerHTML = `
-        <div class="text-center py-4 space-y-3">
-          <div class="text-4xl">🤿🌊</div>
-          <div class="text-lg font-bold">Dive Into Can't Shower '29 Lore</div>
-          <div class="text-xs text-zinc-300 max-w-md mx-auto">
-            You get <strong>7 prompts</strong> and <strong>25 seconds</strong> per prompt. Type any real answer from our 64,909-message chat history. Common answers stay near the surface; obscure deep cuts sink down to <strong>7,000m</strong>!
+      const stage = document.getElementById('kr-stage');
+      stage.style.background = oceanGradient(0);
+      stage.innerHTML = `
+        ${bubblesHtml()}
+        <div class="relative z-10 text-center py-4 space-y-3">
+          <div class="inline-block text-5xl sub-bob">🦐🤿</div>
+          <div class="text-xl font-black text-white">Dive Into the Can't Shower '29 Trench</div>
+          <div class="text-xs text-cyan-100/90 max-w-md mx-auto leading-relaxed">
+            <strong>7 prompts • 25 seconds each.</strong> Type a real chat answer. Common answers (like <em>Astolfo</em> or <em>Ardak</em>) keep you floating as <strong>Plankton 🦐</strong>. Deep cuts sink you down to <strong>7,000m</strong>!
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 max-w-md mx-auto text-[10px] font-mono pt-1">
+            <div class="p-1.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300">🦐 Plankton<br>150–490m</div>
+            <div class="p-1.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">🌊 Twilight<br>500–740m</div>
+            <div class="p-1.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">🦑 Abyss<br>750–910m</div>
+            <div class="p-1.5 rounded bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-300">💎 CS29rillion<br>920–1000m</div>
           </div>
           <div class="flex flex-wrap justify-center gap-2 pt-2">
-            <button onclick="startKrillion('daily')" class="min-h-[42px] px-5 py-2 rounded-full bg-[#1db954] text-black font-bold text-xs">📅 Start Daily Dive (${today})</button>
-            <button onclick="startKrillion('practice')" class="min-h-[42px] px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">♾️ Endless Practice</button>
+            <button onclick="startKrillion('daily')" class="min-h-[44px] px-5 py-2 rounded-full bg-[#1db954] hover:bg-[#1ed760] text-black font-bold text-xs shadow-lg">📅 Start Daily Dive (${today})</button>
+            <button onclick="startKrillion('practice')" class="min-h-[44px] px-5 py-2 rounded-full bg-black/50 hover:bg-black/70 border border-cyan-400/40 text-white font-bold text-xs">♾️ Endless Practice</button>
           </div>
         </div>`;
     }
@@ -571,33 +643,49 @@
       const p = krState.prompts[krState.idx];
       krState.timeLeft = 25;
       const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
-      document.getElementById('kr-stage').innerHTML = `
-        <div class="flex justify-between items-center text-xs">
-          <span class="font-mono text-zinc-400">${krState.mode === 'daily' ? '📅 DAILY' : '♾️ PRACTICE'} • Prompt ${krState.idx + 1}/7</span>
-          <span class="font-mono font-bold text-cyan-400">Depth: ${totalDepth.toLocaleString()}m</span>
-        </div>
-        <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
-          <div id="kr-timer-bar" class="h-full bg-gradient-to-r from-[#1db954] to-cyan-400 transition-all duration-1000" style="width:100%"></div>
-        </div>
-        <div class="flex justify-between text-[11px] font-mono text-zinc-400">
-          <span>⏱️ <span id="kr-sec">25</span>s remaining</span>
-          <span>1 pt = 10m depth</span>
-        </div>
-        <div class="py-2">
-          <div class="text-base sm:text-lg font-bold">${p.prompt}</div>
-          <div class="text-xs text-zinc-400 mt-0.5">💡 ${p.hint}</div>
-        </div>
-        <form onsubmit="event.preventDefault();submitKrAnswer()" class="flex flex-col sm:flex-row gap-2">
-          <input id="kr-input" type="text" autocomplete="off" placeholder="Type your answer..." class="flex-1 px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-cyan-400" />
-          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs">Dive ↓</button>
-        </form>
-        <div id="kr-feedback" class="hidden"></div>`;
+      const stage = document.getElementById('kr-stage');
+      stage.style.background = oceanGradient(totalDepth);
+      const R = 18, C = 2 * Math.PI * R;
+      stage.innerHTML = `
+        ${bubblesHtml()}
+        <div class="relative z-10 space-y-3">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-mono px-2 py-0.5 rounded bg-black/40 text-cyan-200">${krState.mode === 'daily' ? '📅 DAILY' : '♾️ PRACTICE'} • ${krState.idx + 1}/7</span>
+            <div class="flex items-center gap-2">
+              <div class="relative w-11 h-11 flex items-center justify-center">
+                <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+                  <circle id="kr-ring" cx="22" cy="22" r="${R}" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.95s linear,stroke 0.3s"/>
+                </svg>
+                <span id="kr-sec" class="absolute text-xs font-mono font-black text-white">25</span>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-cyan-200/70 uppercase font-mono">Depth</div>
+                <div id="kr-depth-readout" class="font-mono font-black text-sm text-cyan-300">${totalDepth.toLocaleString()}m</div>
+              </div>
+            </div>
+          </div>
+          ${depthGaugeHtml(totalDepth)}
+          <div class="py-1.5">
+            <div class="text-base sm:text-xl font-black text-white leading-snug">${p.prompt}</div>
+            <div class="text-xs text-cyan-200/80 mt-1">💡 ${p.hint}</div>
+          </div>
+          <form onsubmit="event.preventDefault();submitKrAnswer()" class="flex flex-col sm:flex-row gap-2">
+            <input id="kr-input" type="text" autocomplete="off" placeholder="Type any real chat answer..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/55 border border-cyan-400/40 text-white placeholder-cyan-200/40 focus:outline-none focus:border-cyan-300" />
+            <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-[#1db954] hover:brightness-110 text-black font-black text-xs shadow-lg">Dive ↓</button>
+          </form>
+          <div id="kr-feedback" class="hidden"></div>
+        </div>`;
       setTimeout(() => { const inp = document.getElementById('kr-input'); if (inp) inp.focus(); }, 50);
       krState.timerId = setInterval(() => {
         krState.timeLeft--;
-        const sec = document.getElementById('kr-sec'), bar = document.getElementById('kr-timer-bar');
+        const sec = document.getElementById('kr-sec'), ring = document.getElementById('kr-ring');
         if (sec) sec.textContent = Math.max(0, krState.timeLeft);
-        if (bar) bar.style.width = Math.max(0, (krState.timeLeft / 25) * 100) + '%';
+        if (ring) {
+          ring.style.strokeDashoffset = C * (1 - Math.max(0, krState.timeLeft) / 25);
+          if (krState.timeLeft <= 6) ring.style.stroke = '#f43f5e';
+          else if (krState.timeLeft <= 12) ring.style.stroke = '#f59e0b';
+        }
         if (krState.timeLeft <= 0) submitKrAnswer(true);
       }, 1000);
     }
@@ -612,19 +700,26 @@
         match = p.answers.find(a => a.aliases.some(al => normAns(al) === q))
           || (q.length >= 4 ? p.answers.find(a => a.aliases.some(al => normAns(al).includes(q) || q.includes(normAns(al)))) : null);
       }
+      const prevDepth = krState.results.reduce((s, r) => s + r.depth, 0);
       const pts = match ? match.pts : 0;
       const depth = pts * 10;
-      const tier = match ? depthTier(pts) : { name: timedOut ? 'Time Up! ⏳' : 'Missed! Surface 🫧', color: 'text-rose-400', sq: '🟥' };
+      const newDepth = prevDepth + depth;
+      const tier = match ? depthTier(pts) : { name: timedOut ? 'Time Up! ⏳' : 'Missed! Surface 🫧', color: 'text-rose-300', bg: 'bg-rose-500/20 border-rose-400', sq: '🟥' };
       krState.results.push({ prompt: p.prompt, input: raw || '—', match: match ? match.label : null, cnt: match ? match.cnt : 0, depth, tier });
+
+      document.getElementById('kr-stage').style.background = oceanGradient(newDepth);
+      animateCount(document.getElementById('kr-depth-readout'), prevDepth, newDepth, 'm');
 
       const sampleDeep = [...p.answers].sort((a, b) => b.pts - a.pts).slice(0, 3).map(a => `${a.label} (${a.pts*10}m)`).join(', ');
       const fb = document.getElementById('kr-feedback');
-      fb.className = 'p-3 rounded-xl bg-zinc-900 border border-zinc-700 space-y-1.5 text-xs';
+      fb.className = `p-3.5 rounded-xl border space-y-1.5 text-xs slam-in ${tier.bg}`;
       fb.innerHTML = `
-        <div class="font-bold ${tier.color}">${tier.name} — +${depth}m</div>
-        <div>${match ? `Matched <strong>${match.label}</strong> (${match.cnt}× in chat)` : `No match for "${raw || 'empty'}"`}</div>
-        <div class="text-zinc-400">💎 Deepest possible here: ${sampleDeep}</div>
-        <button onclick="krState.idx++;renderKrPrompt()" class="mt-2 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#1db954] text-black font-bold">Next Prompt →</button>`;
+        <div class="flex justify-between items-center font-black text-sm ${tier.color}">
+          <span>${tier.name}</span><span>+${depth}m</span>
+        </div>
+        <div class="text-white">${match ? `Matched <strong>${match.label}</strong> (${match.cnt}× in chat)` : `No match for "${raw || 'empty'}" — floating at surface!`}</div>
+        <div class="text-cyan-100/75">💎 Deepest answers here: ${sampleDeep}</div>
+        <button onclick="krState.idx++;renderKrPrompt()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-lg bg-[#1db954] text-black font-bold">Next Prompt →</button>`;
       fb.classList.remove('hidden');
       if (inp) inp.disabled = true;
     }
@@ -632,21 +727,28 @@
       const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
       const squares = krState.results.map(r => r.tier.sq).join('');
       const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('kr-stage').innerHTML = `
-        <div class="space-y-3">
+      const rankTitle = totalDepth >= 5800 ? '👑 Lord of the Mariana Trench' : totalDepth >= 4500 ? '🦑 Certified Deep-Cut Scholar' : totalDepth >= 3000 ? '🌊 Twilight Zone Regular' : '🦐 Surface Plankton Tourist';
+      const stage = document.getElementById('kr-stage');
+      stage.style.background = oceanGradient(totalDepth);
+      stage.innerHTML = `
+        ${bubblesHtml()}
+        <div class="relative z-10 space-y-3 slam-in">
           <div class="text-center">
-            <div class="text-xs font-mono text-zinc-400">${krState.mode === 'daily' ? 'DAILY DIVE COMPLETE' : 'PRACTICE COMPLETE'}</div>
-            <div class="text-4xl font-black gradient-text font-mono mt-1">${totalDepth.toLocaleString()}m</div>
+            <div class="text-xs font-mono text-cyan-200/80">${krState.mode === 'daily' ? 'DAILY DIVE COMPLETE' : 'PRACTICE COMPLETE'}</div>
+            <div id="kr-final-depth" class="text-4xl sm:text-5xl font-black gradient-text font-mono mt-1">0m</div>
+            <div class="text-sm font-bold text-cyan-200 mt-0.5">${rankTitle}</div>
             <div class="text-lg tracking-widest mt-1">${squares}</div>
           </div>
-          <div class="space-y-1 text-xs max-h-48 overflow-y-auto">${krState.results.map((r,i)=>`<div class="flex justify-between p-1.5 rounded bg-zinc-900/80"><span class="truncate pr-2">${i+1}. ${r.match || r.input}</span><span class="font-mono ${r.tier.color} shrink-0">${r.depth}m</span></div>`).join('')}</div>
-          <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-zinc-800">
-            <input id="kr-nick" type="text" placeholder="Your name for Leaderboard..." class="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-xs" />
-            <button onclick="saveKrScore(${totalDepth}, '${squares}', '${today}')" class="min-h-[40px] px-4 py-2 rounded-lg bg-[#1db954] text-black font-bold text-xs">Save to Board</button>
-            <button onclick="copyKrShare(${totalDepth}, '${squares}', '${today}')" class="min-h-[40px] px-4 py-2 rounded-lg bg-violet-600 text-white font-bold text-xs">📋 Copy Score</button>
+          ${depthGaugeHtml(totalDepth)}
+          <div class="space-y-1 text-xs max-h-48 overflow-y-auto">${krState.results.map((r,i)=>`<div class="flex justify-between p-2 rounded-lg bg-black/45 border border-white/10"><span class="truncate pr-2">${i+1}. ${r.match || r.input}</span><span class="font-mono ${r.tier.color} shrink-0">${r.depth}m</span></div>`).join('')}</div>
+          <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/15">
+            <input id="kr-nick" type="text" placeholder="Your name for Leaderboard..." class="flex-1 px-3 py-2 rounded-lg bg-black/55 border border-cyan-400/40 text-white text-xs" />
+            <button onclick="saveKrScore(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded-lg bg-[#1db954] text-black font-bold text-xs">Save to Board</button>
+            <button onclick="copyKrShare(${totalDepth}, '${squares}', '${today}')" class="min-h-[42px] px-4 py-2 rounded-lg bg-violet-600 text-white font-bold text-xs">📋 Copy Score</button>
           </div>
-          <div id="kr-save-status" class="text-xs text-emerald-400 hidden"></div>
+          <div id="kr-save-status" class="text-xs text-emerald-300 hidden"></div>
         </div>`;
+      animateCount(document.getElementById('kr-final-depth'), 0, totalDepth, 'm');
     }
     function copyKrShare(depth, squares, today) {
       const nick = (document.getElementById('kr-nick')?.value || 'Anon').trim();
@@ -858,43 +960,69 @@
     document.getElementById('debates-list').innerHTML = D.debates.map(d=>`<div class="flex justify-between"><span class="truncate pr-2">${d.pair}</span><span class="font-mono text-amber-400">${d.cnt} fast replies</span></div>`).join('');
     document.getElementById('ratios-list').innerHTML = D.ratios.slice(0,3).map(r=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><strong>${r.by} (${r.reacts}⭐)</strong> ratio'd ${r.origBy} (${r.origReacts}⭐): <span class="italic text-zinc-400">"${r.text}"</span></div>`).join('');
 
-    // ==================== 5. 28 AWARDS ====================
+    // ==================== 5. 28 AWARDS (WITH FULL ROASTS & MEME LORE) ====================
     const awards = [
-      {i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)'},{i:'🌶️',t:'Swear Density',w:'youz3l',s:'18.1% of msgs have swears'},
-      {i:'😇',t:'Purest Soul',w:'Adilkhan D',s:'0 swears in 1,667 msgs!'},{i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply time'},
-      {i:'🔥',t:'Ironman Streak',w:'мейр',s:'18 consecutive days (304 tot)'},{i:'🌅',t:'First to Wake',w:D.records.firstWake,s:D.records.firstWakeCnt+' mornings first'},
-      {i:'🦉',t:'Night Owl',w:'Моля',s:'180 msgs at 2–5 AM'},{i:'🚀',t:'Most Improved',w:'Astolfo the Saint',s:'508 (F25) → 2,297 (F26)'},
-      {i:'🎤',t:'Monologue King',w:'S',s:'91 consecutive msgs'},{i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked'},
-      {i:'🎓',t:'Homework Hero',w:'Astolfo the Saint',s:'424 answers to Qs'},{i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 all-caps outbursts'},
-      {i:'😂',t:'Chief Laugher',w:'Eldorado',s:'71 laughing msgs'},{i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous'},
-      {i:'✏️',t:'Perfectionist',w:'Astolfo the Saint',s:'826 edited msgs'},{i:'🕰️',t:'Edit of Shame',w:'Serik',s:'Edited 4,790 hrs later!'},
-      {i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg length'},{i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091 msgs)'},
-      {i:'👯',t:'Double Texter',w:"nuri's leka",s:'1,533 consecutive texts'},{i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 photos/stickers/files'},
-      {i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent'},{i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs'},
-      {i:'📖',t:'Biggest Vocab',w:'Astolfo the Saint',s:'6,763 unique words'},{i:'🏖️',t:'Weekend Tie',w:'S & мейр',s:'420 weekend msgs each'},
-      {i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops'},{i:'🪞',t:'Self-Reply King',w:'Моля',s:'253 replies to self'},
-      {i:'🤣',t:'Longest Laugh',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах'},
-      {i:'😱',t:'Longest Scream',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа'},
+      {i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)',q:'Single-handedly raised the chat profanity curve every semester — and literally put "CSCI 231 Final Exam 07.12 15:00 Ballroom Left" in his Telegram name so nobody forgets the trauma.'},
+      {i:'🌶️',t:'Highest Swear Density',w:'youz3l',s:'18.1% of msgs',q:'Nearly 1 in 5 messages contains pure unfiltered profanity. Zero filler, 100% CSO rage.'},
+      {i:'😇',t:'Purest Soul (Literal Saint)',w:'Adilkhan D',s:'0 swears in 1,667 msgs!',q:'Survived CSCI 151, 152, CSO, and PL without dropping a single swear word. Does he even go to NU or is he an undercover TA?'},
+      {i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply',q:'Responds in 17 seconds flat — faster than Telegram delivers push notifications.'},
+      {i:'🔥',t:'Ironman Streak',w:'мейр',s:'18d streak (304 days)',q:'Showed up on 304 out of 484 days. If Telegram gave attendance grades, мейр would have a 4.0 GPA.'},
+      {i:'🌅',t:'First to Wake Up',w:D.records.firstWake,s:D.records.firstWakeCnt+' mornings',q:'Sent the very first 6–9 AM message 28 times — though knowing CS students, he probably just hadn\'t gone to sleep yet.'},
+      {i:'🦉',t:'The 3 AM Philosopher',w:'Моля',s:'180 msgs at 2–5 AM',q:'While normal humans sleep, Моля unlocks peak consciousness between 2 and 5 AM with a 38.1% unique vocabulary.'},
+      {i:'🚀',t:'Benchwarmer → MVP',w:'Astolfo the Saint',s:'508 (F25) → 2,297 (F26)',q:'Went from solid freshman helper to absolute chat main character — #1 in messages, #1 in answers, #1 reply magnet for 8 top members.'},
+      {i:'🎤',t:'Monologue King',w:'S',s:'91 msgs in a row',q:'Dropped 91 consecutive messages without letting a single soul interrupt. Enter key fighting for its life.'},
+      {i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked',q:'342 question marks. Without шыши мыши asking what\'s on the quiz, half the chat wouldn\'t know what week it is.'},
+      {i:'🎓',t:'Unpaid TA / Homework Hero',w:'Astolfo the Saint',s:'424 Qs answered',q:'Answered 424 questions for free. At this point the CS department owes him an RA stipend.'},
+      {i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 ALL-CAPS outbursts',q:'Brought us the iconic 22⭐ no-AI pledge: "ANDDDD if BY ANYY CHANCEEE someeeoneee sees this my name is Aldiyar B."'},
+      {i:'😂',t:'Chief Laugh Track',w:'Eldorado',s:'71 laughing msgs',q:'Plus 192 stickers and 765 reactions given — basically the studio audience keeping the chat from turning into a funeral.'},
+      {i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous',q:'Chaotic, loud, double-texts 1,533×, drops 58 crying emojis, yet still remembers to say спасибо & рахмет.'},
+      {i:'✏️',t:'Perfectionist (Edits)',w:'Astolfo the Saint',s:'826 edited msgs',q:'826 edits — cannot sleep peacefully if there is a missing comma in a shitpost.'},
+      {i:'🕰️',t:'Edit of Shame',w:'Serik',s:'4,790 hrs (~200d) later!',q:'Went back 6.5 MONTHS later to edit a single message from Aug 2025. What were you covering up, bro?'},
+      {i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg',q:'Writes full, punctuated WCS-grade paragraphs while everyone else communicates in "пон", "ага", and "бля".'},
+      {i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091m)',q:'Maximum chaos per byte. Drops a 2-word meme, hands out 784 reactions, and leaves.'},
+      {i:'👯',t:'Serial Double-Texter',w:"nuri's leka",s:'1,533 double-texts',q:'Why send 1 clean paragraph when you can turn one thought into 8 consecutive Telegram pings?'},
+      {i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 media items',q:'Carrying the group\'s photo, meme, and sticker economy on her back (167 photos + 153 stickers!).'},
+      {i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent',q:'Mostly 🌟 (229) and 🐈 (222) energy — allergic to replying with plain text.'},
+      {i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs',q:'Emotional barometer of the chat whenever midterm grades or live grading rules drop.'},
+      {i:'📖',t:'Walking Dictionary',w:'Astolfo the Saint',s:'6,763 unique words',q:'Used 6,763 distinct words across Russian, English, Kazakh, and C++ stack traces.'},
+      {i:'🏖️',t:'No-Grass Weekend Tie',w:'S & мейр',s:'420 weekend msgs each',q:'Exact 420-420 tie on Saturdays & Sundays. Touching grass was never on the syllabus.'},
+      {i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops',q:'Uses Telegram like a live compiler, pasting C/Python blocks and 27 study links for everyone.'},
+      {i:'🪞',t:'Self-Reply Podcaster',w:'Моля',s:'253 replies to self',q:'Replied to her own messages 253 times — running a full solo podcast in the chat.'},
+      {i:'🤣',t:'Keyboard Smash (Laugh)',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах',q:'Keyboard took permanent structural damage from a single laugh.'},
+      {i:'😱',t:'Keyboard Smash (Scream)',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа',q:'Pure unfiltered primal scream preserved forever in JSON.'},
     ];
-    document.getElementById('awards-grid').innerHTML = awards.map(a=>`<div class="card rounded-xl p-3 text-center"><div class="text-2xl">${a.i}</div><div class="text-xs text-zinc-400 uppercase mt-1">${a.t}</div><div class="font-bold text-sm mt-0.5">${a.w}</div><div class="text-xs text-zinc-400">${a.s}</div></div>`).join('');
+    document.getElementById('awards-grid').innerHTML = awards.map(a=>`<div class="card rounded-xl p-3.5 text-center flex flex-col justify-between"><div><div class="text-2xl">${a.i}</div><div class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">${a.t}</div><div class="font-bold text-sm text-[#1db954] mt-0.5">${a.w}</div><div class="text-xs font-mono text-zinc-300">${a.s}</div></div><div class="text-[11px] text-zinc-300/90 italic mt-2 pt-2 border-t border-zinc-800/80 leading-relaxed">${a.q}</div></div>`).join('');
 
-    // ==================== 6. PROFS & COURSES ====================
+    // ==================== 6. PROFS & COURSES (MEME-Y DETAILS) ====================
+    const profExtras = {
+      'Asset (Berdibek)': 'Mythic CSCI lab status ("Асет легенда"), though feared during Fall \'26 similarity checks.',
+      'Ben Tyler': 'Certified GOAT. Told vibecoders they write "aislop" and converted half the chat to Ubuntu.',
+      'Hans (Johannes / Jean) de Nivelle': 'Plays piano, drops "this is university, not detski sad", and stars in /release_the_hans_files.',
+      'Ardak': 'Both respected ("Ардака очень уважаю") and feared ("валит"). Spawned 608× /ardak_kuyrdak!',
+      'Hashim Ali': 'Described by seniors as the one non-chill CS prof — Fall \'26 called him "зверь".',
+      'Antonio Cerone': 'Immortalized forever as /cherone_peperone 🫑 ("Чероне братан красавчик").',
+      'Samat': 'Told day-1 math recitation students he literally does not care about attendance (/samat_deputat).',
+      'Khalit': 'Unanimous HST S-tier legend ("Халит имба, остальные норм").',
+      'Meiramgul': 'Generous Kazakh-section HST queen — people begged in chat for someone to drop her slot.',
+      'Rosalia': 'Tough workload, fair grading, and an actual fan club ("Розалия лучшая").',
+    };
     document.getElementById('prof-list').innerHTML = D.profs.map((p,i)=>{
       const pct = Math.min(100, Math.max(8, (p.score + 10) * 3));
       const col = p.score > 8 ? '#1db954' : p.score > 0 ? '#22d3ee' : p.score === 0 ? '#71717a' : '#f43f5e';
-      return `<div class="card rounded-xl p-3 text-xs"><div class="flex items-start gap-3"><div class="text-2xl">${p.emoji}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm">${i<3?['🥇 ','🥈 ','🥉 '][i]:''}${p.name}</div><div class="text-zinc-400">${p.course} • ${p.mentions}m • +${p.pos}/-${p.neg} (${p.score}%)</div><div class="w-full bg-zinc-800 rounded-full h-1.5 my-1.5"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div><div class="italic text-zinc-300">${p.verdict} — "${p.quote}"</div></div></div></div>`;
+      const extra = profExtras[p.name] || p.verdict;
+      return `<div class="card rounded-xl p-3.5 text-xs"><div class="flex items-start gap-3"><div class="text-2xl">${p.emoji}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm">${i<3?['🥇 ','🥈 ','🥉 '][i]:''}${p.name}</div><div class="text-zinc-400">${p.course} • ${p.mentions} mentions • +${p.pos}/-${p.neg} (${p.score}%)</div><div class="w-full bg-zinc-800 rounded-full h-1.5 my-1.5"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div><div class="text-zinc-300 leading-relaxed">${extra} <span class="italic text-zinc-400">("${p.quote}")</span></div></div></div></div>`;
     }).join('');
     document.getElementById('courses-list').innerHTML = [
-      {n:'CSCI 231 (CSO)',m:657,p:23,ng:19,v:'🔥 Public Enemy #1 — "ксо заебка"'},
-      {n:'CSCI 235 / PL',m:527,p:11,ng:11,v:'⚔️ Respectfully Feared — "самое сложное"'},
-      {n:'WCS / HOK',m:492,p:51,ng:43,v:'🎭 Endless "WCS vs HST?" debates'},
-      {n:'MATH / Calc',m:320,p:17,ng:6,v:'📐 Calc 1 easy, Calc 2 pain'},
-      {n:'PHYS 161/162',m:252,p:5,ng:9,v:'⚡ "типо дропнуть физику"'},
-      {n:'HST',m:117,p:9,ng:9,v:'🔥 Burned 39× (/burn_hst)'},
-      {n:'CSCI 151',m:92,p:5,ng:3,v:'🐣 Freshman Rite of Passage'},
-      {n:'CSCI 152',m:78,p:1,ng:3,v:'💀 Reality check after 151'},
-      {n:'CHEM 100',m:23,p:3,ng:0,v:'🧪 Hidden Free-A Gem (+3/-0)'},
-    ].map(c=>`<div class="card rounded-xl p-3 text-xs"><div class="flex justify-between font-bold text-sm"><span>${c.n}</span><span class="font-mono text-[#1db954]">${c.m}m (+${c.p}/-${c.ng})</span></div><div class="w-full bg-rose-500/70 rounded-full h-1.5 my-1.5 overflow-hidden"><div class="h-full bg-[#1db954]" style="width:${Math.round(c.p/(c.p+c.ng)*100)}%"></div></div><div class="text-zinc-400">${c.v}</div></div>`).join('');
+      {n:'CSCI 231 (CSO)',m:657,p:23,ng:19,v:'🔥 Public Enemy #1 — Most-mentioned course in the archive. Literally pushed the chat swear rate to 3.0% and inspired "в след году ксо заебка".'},
+      {n:'CSCI 235 / PL',m:527,p:11,ng:11,v:'⚔️ Respectfully Feared — The eternal co-villain alongside CSO ("думаю тут самое сложное. КСО с ПЛ").'},
+      {n:'WCS / HOK',m:492,p:51,ng:43,v:'🎭 The Great Attendance & Essay Debate — Endless "WCS vs HST?" threads and strict-attendance complaints.'},
+      {n:'MATH / Calc',m:320,p:17,ng:6,v:'📐 Mostly Chill (Until Calc 2) — "калк1 изичный" quickly turned into "калк2 намного сложнее" + 608× /ardak_kuyrdak.'},
+      {n:'PHYS 161/162',m:252,p:5,ng:9,v:'⚡ Quietly Dreading — "типо дропнуть физику" vs "физика фигня полная мразь".'},
+      {n:'HST (History)',m:117,p:9,ng:9,v:'🔥 Burned 39× (/burn_hst) — Either paradise (Khalit/Meiramgul) or pure essay pain depending on registration luck.'},
+      {n:'CSCI 151',m:92,p:5,ng:3,v:'🐣 Freshman Rite of Passage — "по сути он не сложный", yet haunted by 1.66 avg GPA rumors.'},
+      {n:'CSCI 152',m:78,p:1,ng:3,v:'💀 Reality Check After 151 — "что за шифт с чилл 151 на учи термины 152" — saved by orph\'s 37⭐ notes.'},
+      {n:'CHEM 100',m:23,p:3,ng:0,v:'🧪 Hidden Free-A Gem (+3/-0) — "ворклоад нулевой, хвшек ничего нету, проф жаннат очень добрая".'},
+    ].map(c=>`<div class="card rounded-xl p-3.5 text-xs"><div class="flex justify-between font-bold text-sm"><span>${c.n}</span><span class="font-mono text-[#1db954]">${c.m}m (+${c.p}/-${c.ng})</span></div><div class="w-full bg-rose-500/70 rounded-full h-1.5 my-1.5 overflow-hidden"><div class="h-full bg-[#1db954]" style="width:${Math.round(c.p/(c.p+c.ng)*100)}%"></div></div><div class="text-zinc-300 leading-relaxed">${c.v}</div></div>`).join('');
 
     // ==================== 7. MBTI 4x4 & FULL LIST ====================
     const mbtiMeta = {
@@ -1031,14 +1159,21 @@
     renderChronicles('all');
 
     document.getElementById('codex-grid').innerHTML = [
-      ['/ardak_kuyrdak','608×','Fade (2025-08-20)'],['/burn_hst','39×','Skobka (2025-11-30)'],
-      ['/cherone_peperone','29×','Zhasulan 🍃 (2025-11-07)'],['/yerlan_paluan','21×','Zhasulan 🍃 (2025-11-01)'],
-      ['/orph_save_us','18×','мейр (2026-03-25)'],['/yerlan_chushpan','17×','jägermeister (2025-11-04)'],
-      ['/release_the_hans_files','16×','Eldorado (2026-05-10)'],['/yerlan_pahan','14×','mysticmans499 (2025-11-10)'],
-      ['/103','13×','Tokha (2026-10-12)'],['/ben_ten','11×','vitaliy (2025-11-30)'],
-      ['/sosal','10×','macdriver (2026-04-15)'],['/yerlan_tarakan','8×','Darkhan (2025-11-03)'],
-      ['/bered_eken','8×','raimo (2026-10-20)'],['/samat_deputat','7×','Altair (2025-11-10)']
-    ].map(([cmd,cnt,by])=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span><strong class="text-[#1db954] font-mono">${cmd}</strong> <span class="text-zinc-400">(${by})</span></span><span class="font-mono font-bold">${cnt}</span></div>`).join('');
+      ['/ardak_kuyrdak','608×','Fade (2025-08-20)','The undisputed king of commands. Summoned whenever Math, Ardak, or pure chaos strikes.'],
+      ['/burn_hst','39×','Skobka (2025-11-30)','Ritualistic protest against History of Science & Technology essay deadlines.'],
+      ['/cherone_peperone','29×','Zhasulan 🍃 (2025-11-07)','Spicy Italian tribute to CSCI 151 professor Antonio Cerone.'],
+      ['/yerlan_paluan','21×','Zhasulan 🍃 (2025-11-01)','Yerlan "The Wrestler" — the original command that kicked off the Yerlan Cinematic Universe.'],
+      ['/orph_save_us','18×','мейр (2026-03-25)','Emergency prayer summoned before CSCI 152 quizzes hoping for another orph note drop.'],
+      ['/yerlan_chushpan','17×','jägermeister (2025-11-04)','The darker twin of /yerlan_paluan when grading felt rough.'],
+      ['/release_the_hans_files','16×','Eldorado (2026-05-10)','Demanding grading transparency from Hans de Nivelle during Spring 2026 finals.'],
+      ['/yerlan_pahan','14×','mysticmans499 (2025-11-10)','Yerlan promoted straight to Godfather status.'],
+      ['/103','13×','Tokha (2026-10-12)','Emergency ambulance / academic SOS button for midterm week.'],
+      ['/ben_ten','11×','vitaliy (2025-11-30)','Ben Tyler reimagined as the cartoon hero (Omnitrix powered by Ubuntu).'],
+      ['/sosal','10×','macdriver (2026-04-15)','Classic Telegram group chat shitpost invocation.'],
+      ['/yerlan_tarakan','8×','Darkhan (2025-11-03)','Yet another chaotic variant in the Yerlan lore multiverse.'],
+      ['/bered_eken','8×','raimo (2026-10-20)','Kazakh meme command ("береді екен") when hoping for free points.'],
+      ['/samat_deputat','7×','Altair (2025-11-10)','Math recitation prof Samat elevated to parliamentarian for his chill attendance policy.']
+    ].map(([cmd,cnt,by,desc])=>`<div class="p-3 rounded-lg bg-zinc-900 border border-zinc-800 space-y-1"><div class="flex justify-between items-center"><strong class="text-[#1db954] font-mono text-sm">${cmd}</strong><span class="font-mono font-bold px-2 py-0.5 rounded bg-zinc-800">${cnt}</span></div><div class="text-[11px] text-zinc-400">First used by ${by}</div><div class="text-xs text-zinc-300">${desc}</div></div>`).join('');
 
     // ==================== 9. POLLS, PINS, BELOVED & TRAGIC ====================
     document.getElementById('polls-list').innerHTML = D.polls.slice(0,6).map(p=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="font-bold">${p.q}</div><div class="text-zinc-400 mt-0.5">${p.by} • ${p.date} • <strong class="text-[#1db954]">${p.votes.toLocaleString()} votes</strong></div></div>`).join('');
@@ -1056,25 +1191,47 @@
     ].map(([r,a,t])=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${a}</span><span class="text-[#1db954]">${r}</span></div><div class="italic text-zinc-300 mt-0.5">"${t}"</div></div>`).join('');
     document.getElementById('tragic-list').innerHTML = D.tragicMsgs.map(t=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${t.by} (${t.date})</span><span class="text-rose-400 font-mono">${t.eb}</span></div><div class="italic text-zinc-400 mt-0.5">"${t.text || '[Media]'}"</div></div>`).join('');
 
-    // ==================== 10. STORY MODE ====================
+    // ==================== 10. COMPELLING 10-SLIDE STORY MODE ====================
     const stories = [
-      {bg:'from-emerald-600 to-teal-900',tag:'CAN\'T SHOWER \'29 WRAPPED',big:'64,909',sub:'Messages sent across 484 days by 255 CS students. Printed out, that\'s a 1,419-page novel.'},
-      {bg:'from-purple-600 to-indigo-950',tag:'TOP CHATTERS PODIUM',big:'Astolfo #1',sub:'3,726 msgs • #2 мейр (3,555) • #3 nuri\'s leka (3,373).'},
-      {bg:'from-rose-600 to-red-950',tag:'SEMESTER SWEARFLATION',big:'1.7% → 3.0%',sub:'Swear rate climbed every semester: Fall \'25 (1.7%) → Spring \'26 (2.4%) → Fall \'26 (3.0%).'},
-      {bg:'from-amber-500 to-orange-950',tag:'SACRED BOT COMMAND',big:'608×',sub:'/ardak_kuyrdak was typed 608 times — more than "спасибо" (133) and "рахмет" (121) combined.'},
-      {bg:'from-sky-600 to-blue-950',tag:'DEJA VU INDEX',big:'93×',sub:'"Аттенданс есть?" was asked 93 separate times across 3 semesters.'},
-      {bg:'from-cyan-500 to-violet-950',tag:'NEW: PLAY CS29RILLION',big:'🤿 7,000m',sub:'Test your chat lore in CS29rillion — 7 prompts, 25s each, deeper obscurity = higher leaderboard rank!'}
+      {bg:'from-emerald-700 via-teal-900 to-zinc-950',tag:'01 / CAN\'T SHOWER \'29 WRAPPED',bigNum:64909,big:'64,909',sub:'Messages sent across 484 days by 255 CS students. Printed out, that\'s a 1,419-page novel nobody would read before a deadline.',quote:'"Can\'t shower 29" — Zhasulan 🍃 (30 mins after chat birth)'},
+      {bg:'from-rose-700 via-red-950 to-zinc-950',tag:'02 / SEMESTER SWEARFLATION',big:'1.7% → 3.0%',sub:'As courses went from CSCI 151 to CSO & PL, profanity nearly doubled: Fall \'25 (1.7%) → Spring \'26 (2.4%) → Fall \'26 (3.0%).',quote:'"в след году ксо заебка" — Hululu (prophecy fulfilled)'},
+      {bg:'from-purple-700 via-indigo-950 to-zinc-950',tag:'03 / THE UNHOLY TRINITY',big:'10,654 msgs',sub:'Astolfo (3,726), мейр (3,555), and nuri\'s leka (3,373) wrote 1 out of every 6 messages in chat history.',quote:'"мейр CSCI 231 Final Exam 07.12 15:00 Ballroom Left" — actual display name'},
+      {bg:'from-orange-600 via-red-950 to-zinc-950',tag:'04 / PEAK FINALS MELTDOWN',bigNum:61,big:'61 / min',sub:'On Dec 6, 2025 at 16:07, you fired 61 messages in 60 seconds. Oct 1 hit 1,436 messages in one day.',quote:'"Кто за то, чтобы написать коллективное письмо чтобы дали хотя бы паршал?"'},
+      {bg:'from-amber-600 via-yellow-950 to-zinc-950',tag:'05 / THE BOT RELIGION',bigNum:608,big:'608×',sub:'/ardak_kuyrdak was invoked 608 times — beating "спасибо" (133) + "рахмет" (121) combined.',quote:'"Это за ардак куырдак?😭😭" — Заңғар (Aug 20, 2025)'},
+      {bg:'from-sky-600 via-blue-950 to-zinc-950',tag:'06 / DEJA VU SYNDROME',bigNum:93,big:'93×',sub:'"Аттенданс есть?" was asked 93 separate times across 3 semesters. Nobody ever reads the syllabus.',quote:'"this is university, not detski sad" — Hans de Nivelle'},
+      {bg:'from-emerald-600 via-cyan-950 to-zinc-950',tag:'07 / MOST BELOVED POST',big:'37⭐ (27❤️)',sub:'On Feb 5, 2026, orph dropped organized CSCI 152 notes and became an instant folk hero.',quote:'"/orph_save_us" — coined 18 times during March quizzes'},
+      {bg:'from-violet-700 via-fuchsia-950 to-zinc-950',tag:'08 / PROFESSOR HALL OF FAME',big:'Asset & Ben',sub:'Asset ("Асет легенда") & Ben Tyler ("the goat") ruled CS, while Khalit, Meiramgul & Rosalia saved HST GPAs.',quote:'"i always do my labs without AI... my name is Aldiyar B." — nuri\'s leka (22⭐)'},
+      {bg:'from-pink-700 via-zinc-900 to-zinc-950',tag:'09 / SAINTS VS. CHAOS',big:'0 vs. 18.1%',sub:'Adilkhan D dropped 0 swears across 1,667 messages. Meanwhile youz3l swore in 18.1% of his, and Serik edited a message 200 days late.',quote:'"Ни один не назвал гороховый(" — 37-message soup debate'},
+      {bg:'from-cyan-600 via-violet-900 to-zinc-950',tag:'10 / YOUR TURN TO DIVE',big:'🤿 CS29rillion',sub:'Think you actually know this chat? Survive 7 prompts (25s each), sink to 7,000m, and claim #1 on the live leaderboard!',cta:true}
     ];
-    let sIdx = 0;
+    let sIdx = 0, storyTimer = null, storyPaused = false;
     function renderStory() {
+      clearTimeout(storyTimer);
       const s = stories[sIdx];
-      document.getElementById('story-bars').innerHTML = stories.map((_,i)=>`<div class="flex-1 h-1 rounded-full bg-white/25 overflow-hidden"><div class="h-full bg-white story-bar" style="width:${i<=sIdx?'100%':'0%'}"></div></div>`).join('');
+      document.getElementById('story-bars').innerHTML = stories.map((_,i)=>`<div class="flex-1 h-1 rounded-full bg-white/25 overflow-hidden"><div class="h-full bg-white story-bar" style="width:${i<sIdx?'100%':i===sIdx?'100%':'0%'};${i===sIdx?'transition:width 5.5s linear':''}"></div></div>`).join('');
       const card = document.getElementById('story-card');
-      card.className = `rounded-2xl p-6 min-h-[340px] flex flex-col justify-between text-white shadow-2xl bg-gradient-to-br ${s.bg}`;
-      card.innerHTML = `<div class="text-xs uppercase tracking-widest opacity-80 font-bold">${s.tag}</div><div class="text-4xl sm:text-5xl font-black my-4">${s.big}</div><div class="text-sm sm:text-base opacity-95">${s.sub}</div>`;
+      card.className = `rounded-2xl p-6 min-h-[380px] flex flex-col justify-between text-white shadow-2xl bg-gradient-to-br ${s.bg} relative overflow-hidden`;
+      const waves = [0.4,0.8,0.55,0.95,0.65,0.85,0.45].map((h,i)=>`<span class="w-1 bg-white/50 rounded-full wave-bar" style="height:${Math.round(h*20)}px;animation-delay:${i*0.1}s"></span>`).join('');
+      card.innerHTML = `
+        <div class="flex justify-between items-center">
+          <div class="text-xs uppercase tracking-widest opacity-85 font-mono font-bold">${s.tag}</div>
+          <div class="flex items-end gap-0.5 h-5">${waves}</div>
+        </div>
+        <div class="my-4 story-in">
+          <div id="story-big" class="text-4xl sm:text-5xl font-black tracking-tight">${s.big}</div>
+          <div class="text-sm sm:text-base opacity-95 mt-3 leading-relaxed">${s.sub}</div>
+        </div>
+        ${s.cta
+          ? `<div class="flex flex-wrap gap-2 pt-2"><button onclick="closeStory();showTab(0)" class="min-h-[42px] px-4 py-2 rounded-full bg-[#1db954] text-black font-black text-xs">🤿 Play CS29rillion</button><button onclick="closeStory();showTab(1)" class="min-h-[42px] px-4 py-2 rounded-full bg-white/20 text-white font-bold text-xs">🪪 View My Wrapped</button></div>`
+          : `<div class="text-xs italic bg-black/30 border border-white/15 rounded-xl p-3 text-white/90">${s.quote}</div>`}`;
+      if (s.bigNum) animateCount(document.getElementById('story-big'), 0, s.bigNum, s.big.includes('×') ? '×' : (s.big.includes('/ min') ? ' / min' : ''));
+      if (!storyPaused && sIdx < stories.length - 1) {
+        storyTimer = setTimeout(() => { sIdx++; renderStory(); }, 5500);
+      }
     }
-    function openStory() { sIdx=0; document.getElementById('story-overlay').classList.remove('hidden'); renderStory(); }
-    function closeStory() { document.getElementById('story-overlay').classList.add('hidden'); }
+    function openStory() { sIdx=0; storyPaused=false; const pb=document.getElementById('story-pause-btn'); if(pb) pb.textContent='⏸ Pause'; document.getElementById('story-overlay').classList.remove('hidden'); renderStory(); }
+    function toggleStoryPause() { storyPaused=!storyPaused; const pb=document.getElementById('story-pause-btn'); if(pb) pb.textContent=storyPaused?'▶ Play':'⏸ Pause'; if(storyPaused) clearTimeout(storyTimer); else renderStory(); }
+    function closeStory() { clearTimeout(storyTimer); document.getElementById('story-overlay').classList.add('hidden'); }
     function nextStory() { if (sIdx < stories.length-1) { sIdx++; renderStory(); } else closeStory(); }
     function prevStory() { if (sIdx > 0) { sIdx--; renderStory(); } }
     document.addEventListener('keydown', e => {
