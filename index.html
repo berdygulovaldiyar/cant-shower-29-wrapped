@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Can't shower '29 — CS '29 Wrapped & CS29rillion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./data.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #06070b;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(29, 185, 84, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 35%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #f4f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .card {
+      background: rgba(17, 18, 25, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #1db954, #22d3ee, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-btn { transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #1db954, #10b981);
+      color: #03200f;
+      border-color: #1db954;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(29, 185, 84, 0.35);
+    }
+    .era-btn.active, .mbti-filter.active {
+      background: #8b5cf6;
+      color: white;
+      border-color: #8b5cf6;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .lore-node { cursor: pointer; transition: filter 0.15s ease; }
+    .lore-node:hover { filter: brightness(1.22); }
+    .story-bar { transition: width 0.25s ease; }
+    /* Prevent iOS Safari auto-zoom on inputs (<16px) */
+    @media (max-width: 639px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased overflow-x-hidden">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-6 space-y-3 sm:space-y-4">
+
+    <!-- Terminal-Wrapped Hero Header -->
+    <header class="card rounded-2xl p-4 sm:p-5 text-center space-y-2 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 border border-zinc-800 text-[11px] font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-[#1db954] animate-pulse"></span>
+        ~/cant-shower-29 $ ./wrapped --cs29 --8bit
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight gradient-text">Can't shower '29</h1>
+      <div class="text-xs sm:text-sm text-zinc-400">🎓 NU Computer Science '29 • 64,909 Messages • 255 Members • Apr 2025 – Nov 2026</div>
+      <div class="pt-1 flex flex-wrap justify-center gap-2">
+        <button onclick="showTab(0)" class="min-h-[40px] px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:brightness-110 text-white font-bold text-xs shadow-lg transition">🤿 Play CS29rillion</button>
+        <button onclick="openStory()" class="min-h-[40px] px-4 py-1.5 rounded-full bg-[#1db954] hover:bg-[#1ed760] text-black font-bold text-xs shadow-lg transition">▶ Story Mode</button>
+        <button onclick="showTab(1)" class="min-h-[40px] px-4 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs transition">🪪 My Wrapped</button>
+      </div>
+    </header>
+
+    <!-- Sticky Scrollable Nav Strip (Mobile-Friendly) -->
+    <nav class="sticky top-0 z-30 bg-[#06070b]/90 backdrop-blur-md py-2 -mx-3 px-3 sm:mx-0 sm:px-0 border-b border-zinc-800/80">
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center">
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card active" onclick="showTab(0)">🤿 CS29rillion</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(1)">🪪 My Wrapped</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(2)">📊 Overview & Funnies</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(3)">⏰ Time & Social</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(4)">📈 Monthly Top 10</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(5)">🏆 28 Awards</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(6)">🎓 Profs & Courses</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(7)">🧬 MBTI</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(8)">🗺️ Lore, Chronicles & Quiz</button>
+        <button class="nav-btn min-h-[38px] px-3 py-1.5 rounded-full text-xs card" onclick="showTab(9)">📡 Polls, Pins & Msgs</button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 0: CS29RILLION GAME & LEADERBOARD ==================== -->
+    <section class="tab-pane active" id="tab-0">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Game Arena -->
+        <div class="lg:col-span-2 card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🤿</span>
+                <h2 class="text-lg sm:text-xl font-black gradient-text">CS29rillion</h2>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Max 7,000m</span>
+              </div>
+              <p class="text-xs text-zinc-400">Type a real chat answer in 25s. Obscure answers sink deeper into the Abyss!</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="startKrillion('daily')" class="min-h-[36px] px-3 py-1 rounded-lg bg-[#1db954] text-black font-bold text-xs">📅 Daily Dive</button>
+              <button onclick="startKrillion('practice')" class="min-h-[36px] px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs">♾️ Practice</button>
+            </div>
+          </div>
+
+          <!-- Game Stage -->
+          <div id="kr-stage" class="rounded-xl bg-black/45 border border-zinc-800 p-4 space-y-3">
+            <!-- Initial / Active / Summary rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Leaderboard Panel -->
+        <div class="card rounded-2xl p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="font-bold text-sm">🏆 CS29rillion Leaderboard</div>
+                <div id="lb-mode-badge" class="text-[11px] text-zinc-400 font-mono">Hybrid: Local + Cloud Ready</div>
+              </div>
+              <button onclick="refreshLeaderboard()" class="text-xs px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700">↻ Sync</button>
+            </div>
+            <div id="kr-leaderboard" class="space-y-1.5 text-xs max-h-[340px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Import Friend's Score Code -->
+          <div class="pt-3 border-t border-zinc-800 space-y-2">
+            <div class="text-[11px] text-zinc-400">Paste a friend's Telegram score code (`CS29::...`) to add them to your board:</div>
+            <div class="flex gap-1.5">
+              <input id="lb-import-input" type="text" placeholder="CS29::name::5420::..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-xs" />
+              <button onclick="importScoreCode()" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shrink-0">Add</button>
+            </div>
+            <div id="lb-import-msg" class="text-[11px] text-emerald-400 hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: MY WRAPPED ==================== -->
+    <section class="tab-pane" id="tab-1">
+      <div class="card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+          <div>
+            <div class="font-bold text-base">🪪 Personal "My Wrapped" Card</div>
+            <div class="text-xs text-zinc-400">Search or pick any active member (183 classified + 76 shadow lurkers)</div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <input id="my-search" type="text" placeholder="Type your name..." oninput="filterMemberSelect()" class="px-3 py-2 rounded-lg text-xs bg-zinc-900 border border-zinc-700 text-white w-full sm:w-44 focus:outline-none focus:border-[#1db954]" />
+            <select id="my-select" onchange="renderMyWrapped()" class="px-3 py-2 rounded-lg text-xs bg-zinc-900 border border-zinc-700 text-white w-full sm:w-52"></select>
+          </div>
+        </div>
+        <div id="my-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: OVERVIEW & FUNNIES ==================== -->
+    <section class="tab-pane" id="tab-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">64,909</div><div class="text-xs text-zinc-400 mt-1">Total Messages</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">255</div><div class="text-xs text-zinc-400 mt-1">Members</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">484</div><div class="text-xs text-zinc-400 mt-1">Active Days</div></div>
+        <div class="card rounded-xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black gradient-text font-mono">1,419</div><div class="text-xs text-zinc-400 mt-1">Book Pages 📖</div></div>
+      </div>
+
+      <div class="card rounded-xl p-4 mb-4">
+        <div class="text-xs text-zinc-400 uppercase mb-2.5">📉 Semester Survival Index (Notice how swears climb every semester!)</div>
+        <div id="semesters-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">⚡ Fastest Firefight</div><div class="text-xl font-bold text-rose-400 mt-1 font-mono">61 msgs / min</div><div class="text-xs text-zinc-400">Dec 6, 2025 at 16:07 (Finals!)</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">🤫 Longest Silence</div><div class="text-xl font-bold text-cyan-400 mt-1 font-mono">10d 23h 09m</div><div class="text-xs text-zinc-400">May 8 – May 19, 2025 (both Ädılet!)</div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase">✏️ Longest Edit of Shame</div><div class="text-sm font-bold text-amber-400 mt-1" id="edit-shame"></div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🕰️ "Deja Vu" Questions</div><div id="dejavu-chart" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🐧 OS & Tech Stack Wars</div><div id="ostech-chart" class="space-y-2 text-xs"></div></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🏛️ Campus Spots</div><div id="campus-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🎒 Exam Survival Bag</div><div id="bag-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🗣️ Language Mix</div><div id="lang-list" class="space-y-1 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🖼️ Media Breakdown</div><div id="media-list" class="space-y-1 text-xs"></div></div>
+      </div>
+
+      <!-- Chat DNA, Word Cloud, Obsessions & Forecast -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-3">🧠 Rent-Free Obsessions</div><div id="obsessions-chart" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4 space-y-3 text-xs">
+          <div class="text-xs text-zinc-400 uppercase">🧬 Chat DNA</div>
+          <div><div class="flex justify-between mb-1"><span>Academic</span><span>Shitposting</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500" style="width:55%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Russian</span><span>English</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-rose-500 to-blue-400" style="width:60%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Chill</span><span>Panicking</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-[#1db954] to-rose-500" style="width:42%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Polite</span><span>Unhinged</span></div><div class="w-full bg-zinc-800 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500" style="width:45%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="card rounded-xl p-4">
+          <div class="text-xs text-zinc-400 uppercase mb-2">🔤 Top 15 Vocabulary Words & Top Reactions</div>
+          <div id="top-words-cloud" class="flex flex-wrap gap-1.5 mb-3"></div>
+          <div id="top-react-emojis" class="flex flex-wrap gap-3 pt-2 border-t border-zinc-800 text-center text-xs"></div>
+        </div>
+        <div class="card rounded-xl p-4 space-y-2 text-xs">
+          <div class="text-xs text-zinc-400 uppercase">🔮 2027 Forecast & Keyboard Smash Records</div>
+          <div id="smash-record" class="p-2.5 rounded bg-zinc-900 border border-zinc-800"></div>
+          <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800">🎧 <strong>Spotify Top Chat Genres:</strong> 42% CSO/PL Trauma • 23% Exam Panic • 18% /ardak_kuyrdak • 11% Registration Wars • 6% Studying</div>
+          <div class="p-2.5 rounded bg-zinc-900 border border-zinc-800">🔮 <strong>2027 Forecast:</strong> At +0.65%/sem swear growth, Spring '27 hits <strong>3.7% profanity</strong> and <code>/ardak_kuyrdak</code> passes <strong>1,000 invocations</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TIME & SOCIAL (RESTORED!) ==================== -->
+    <section class="tab-pane" id="tab-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4">
+          <div class="text-xs text-zinc-400 uppercase mb-2">🕐 Messages by Hour (00h – 23h)</div>
+          <div id="hour-chart" class="space-y-1"></div>
+          <div class="text-xs text-zinc-400 mt-2">Peak: <strong>20:00</strong> (5,485) • Sleep: <strong>06:00</strong> (115)</div>
+        </div>
+        <div class="space-y-3">
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📅 Messages by Weekday</div><div id="weekday-chart" class="space-y-1.5"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔥 All-Time Busiest Days</div><div id="busiest-days-list" class="space-y-1 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤖 AI / Vibecoding Mentions by Month</div><div id="ai-month-chart" class="space-y-1"></div></div>
+        </div>
+      </div>
+
+      <div class="card rounded-xl p-4 mb-4">
+        <div class="text-xs text-zinc-400 uppercase mb-2">📈 20-Month Activity Rollercoaster (Apr '25 – Nov '26)</div>
+        <div id="month-rollercoaster" class="space-y-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="card rounded-xl p-4">
+          <div class="text-xs text-zinc-400 uppercase mb-2.5">👥 Top 15 All-Time Chatters</div>
+          <div id="top15-chatters" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤝 Reply BFFs (Most Mutual Replies)</div><div id="reply-bffs-list" class="space-y-1.5 text-xs"></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">⭐ Most Reactions Received</div><div id="react-rec-list" class="space-y-1 text-xs"></div></div>
+            <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🫶 Most Reactions Given</div><div id="react-giv-list" class="space-y-1 text-xs"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MONTHLY TOP 10 & DRAMA ==================== -->
+    <section class="tab-pane" id="tab-4">
+      <div class="card rounded-xl p-4 mb-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div><div class="font-bold text-sm">📈 Top 10 Chatters by Month</div><div class="text-xs text-zinc-400">Apr 2025 – Nov 2026</div></div>
+          <select id="month-select" onchange="renderMonthTop10()" class="px-3 py-1.5 rounded-lg text-xs bg-zinc-900 border border-zinc-700 text-white"></select>
+        </div>
+        <div id="month-top10-list" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔥 Ironman Daily Streaks</div><div id="streak-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">⚡ Fastest Fingers (Median)</div><div id="fast-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📅 Every-Month Regulars</div><div id="everymonth-list" class="space-y-1.5 text-xs"></div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🚀 Benchwarmer → MVP</div><div id="improved-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🏖️ Retired Fall '25 Legends</div><div id="retired-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🤐 Talking to the Wall (% Ignored)</div><div id="ignored-list" class="space-y-1.5 text-xs"></div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">👻 Last Words Before Vanishing</div><div id="vanished-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4">
+          <div class="text-xs text-zinc-400 uppercase mb-2">🥊 Fast 1v1 Debates (&lt;3m replies) & 🫠 Ratio'd</div>
+          <div id="debates-list" class="space-y-1 text-xs mb-3"></div>
+          <div id="ratios-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 28 AWARDS ==================== -->
+    <section class="tab-pane" id="tab-5">
+      <div class="card rounded-xl p-4 mb-4">
+        <div class="text-xs text-zinc-400 uppercase mb-2">🤬 The Profanity Leaderboard</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold text-rose-400 mb-1">Most Total Swears</div>
+            <div class="flex justify-between"><span>🥇 мейр</span><span class="font-mono">306 (8.6%)</span></div>
+            <div class="flex justify-between"><span>🥈 mysticmans499</span><span class="font-mono">193 (9.7%)</span></div>
+            <div class="flex justify-between"><span>🥉 Astolfo the Saint</span><span class="font-mono">152 (4.1%)</span></div>
+            <div class="flex justify-between"><span>4. nuri's leka</span><span class="font-mono">125 (3.7%)</span></div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-amber-400 mb-1">Highest Swear Rate (min 100 msgs)</div>
+            <div class="flex justify-between"><span>🥇 youz3l</span><span class="font-mono">18.1% (33/182)</span></div>
+            <div class="flex justify-between"><span>🥈 ГЛЕБ ДЕНИСОВИЧ</span><span class="font-mono">17.6% (38/216)</span></div>
+            <div class="flex justify-between"><span>😇 Purest Soul: Adilkhan D</span><span class="font-mono text-[#1db954]">0 swears / 1,667!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" id="awards-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 6: PROFS & COURSES ==================== -->
+    <section class="tab-pane" id="tab-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div class="space-y-2.5">
+          <div class="font-bold text-sm">🎓 Professor Love Rankings (Deduplicated — 15 Profs)</div>
+          <div id="prof-list" class="space-y-2.5"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="font-bold text-sm">📚 How Every Course Is Perceived</div>
+          <div id="courses-list" class="space-y-2.5"></div>
+          <div class="card rounded-xl p-4 mt-3 space-y-2 text-xs">
+            <div class="text-xs text-zinc-400 uppercase">💬 Iconic Prof Quotes</div>
+            <div class="border-l-2 border-emerald-500 pl-2.5 italic">"Ардака очень уважаю" — 5ilvi9</div>
+            <div class="border-l-2 border-emerald-500 pl-2.5 italic">"Ben is the goat, he'll do it" — S</div>
+            <div class="border-l-2 border-amber-500 pl-2.5 italic">"по моему опыту кс профы чилл, кроме Хашима" — Alertu</div>
+            <div class="border-l-2 border-amber-500 pl-2.5 italic">"this is university, not detski sad" — Hans de Nivelle</div>
+            <div class="border-l-2 border-rose-500 pl-2.5 italic">"taking diana as my hst prof was probably one of the biggest mistakes in my life🩷" — ab</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: MBTI (4x4 & FULL LIST) ==================== -->
+    <section class="tab-pane" id="tab-7">
+      <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+        <div class="flex flex-wrap gap-1.5 text-xs items-center">
+          <button id="view-grid-btn" class="mbti-filter px-3 py-1.5 rounded-full card active" onclick="setMbtiView('grid')">🟦 4×4 Grid (No-Scroll)</button>
+          <button id="view-list-btn" class="mbti-filter px-3 py-1.5 rounded-full card" onclick="setMbtiView('list')">📋 Full List & Filter</button>
+        </div>
+        <input id="mbti-search" type="text" placeholder="Search member or MBTI..." oninput="renderMBTI()" class="px-3 py-1.5 rounded-lg text-xs bg-zinc-900 border border-zinc-700 text-white w-full sm:w-48 focus:outline-none focus:border-[#1db954]" />
+      </div>
+
+      <div id="mbti-compact-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+      <div id="mbti-list-wrapper" class="hidden space-y-3">
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button class="mbti-filter temp-btn px-2.5 py-1 rounded-full card active" onclick="setTemp('ALL', this)">All 16 Types (183)</button>
+          <button class="mbti-filter temp-btn px-2.5 py-1 rounded-full card" onclick="setTemp('NT', this)">🧠 Analysts (NT)</button>
+          <button class="mbti-filter temp-btn px-2.5 py-1 rounded-full card" onclick="setTemp('NF', this)">💖 Diplomats (NF)</button>
+          <button class="mbti-filter temp-btn px-2.5 py-1 rounded-full card" onclick="setTemp('SJ', this)">🛡️ Sentinels (SJ)</button>
+          <button class="mbti-filter temp-btn px-2.5 py-1 rounded-full card" onclick="setTemp('SP', this)">⚡ Explorers (SP)</button>
+        </div>
+        <div id="mbti-full-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="card rounded-xl p-4 text-xs">
+          <div class="font-bold text-sm">👻 Shadow Lurkers (XXXX) — <span id="lurker-cnt">76</span> Members</div>
+          <div class="text-zinc-400 mt-0.5">Members with fewer than 15 messages. They read the 2 AM meltdowns, drop a 😭 reaction, and vanish.</div>
+        </div>
+      </div>
+
+      <div id="mbti-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target===this)closeMbtiModal()">
+        <div class="card rounded-xl max-w-lg w-full p-4 space-y-3 max-h-[85dvh] flex flex-col">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2"><span id="modal-badge" class="px-2 py-0.5 rounded font-mono font-black text-xs text-black"></span><span id="modal-title" class="font-bold text-sm"></span></div>
+            <button onclick="closeMbtiModal()" class="text-xs px-3 py-1.5 rounded bg-zinc-800">✕ Close</button>
+          </div>
+          <div id="modal-desc" class="text-xs text-zinc-400"></div>
+          <div id="modal-members" class="overflow-y-auto space-y-1 pr-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: LORE MAP, CHRONICLES & QUIZ ==================== -->
+    <section class="tab-pane" id="tab-8">
+      <!-- Who Said It Quiz -->
+      <div class="card rounded-xl p-4 mb-4">
+        <div class="flex justify-between items-center mb-2"><div class="font-bold text-sm">🎮 "Who Said It?" Mini-Game</div><div id="quiz-score" class="text-xs font-mono text-[#1db954]">Score: 0 / 0</div></div>
+        <div id="quiz-box" class="space-y-3 text-xs"></div>
+      </div>
+
+      <!-- Interactive SVG Lore Map (Restored!) -->
+      <div class="card rounded-xl p-4 mb-4 space-y-3">
+        <div>
+          <div class="font-bold text-sm">🕸️ Interactive Message-Connection Lore Map</div>
+          <div class="text-xs text-zinc-400">Weighted by real co-occurrences + direct replies • Tap any node to inspect!</div>
+        </div>
+        <div class="w-full overflow-x-auto bg-black/50 rounded-lg border border-zinc-800 p-2">
+          <svg viewBox="0 0 800 470" class="w-full min-w-[580px] h-auto select-none">
+            <g>
+              <line x1="400" y1="230" x2="400" y2="395" stroke="#f43f5e" stroke-width="5" opacity="0.7" />
+              <line x1="400" y1="230" x2="180" y2="335" stroke="#f59e0b" stroke-width="3.5" opacity="0.7" />
+              <line x1="170" y1="120" x2="620" y2="120" stroke="#10b981" stroke-width="3" opacity="0.55" stroke-dasharray="5 3" />
+              <line x1="400" y1="230" x2="620" y2="335" stroke="#8b5cf6" stroke-width="2.5" opacity="0.7" />
+              <line x1="180" y1="335" x2="100" y2="425" stroke="#f59e0b" stroke-width="2.5" opacity="0.7" />
+              <line x1="180" y1="335" x2="170" y2="120" stroke="#0ea5e9" stroke-width="2.2" opacity="0.6" />
+              <line x1="400" y1="230" x2="620" y2="120" stroke="#f59e0b" stroke-width="2.2" opacity="0.65" />
+              <line x1="400" y1="230" x2="170" y2="120" stroke="#10b981" stroke-width="2" opacity="0.6" />
+              <line x1="400" y1="395" x2="180" y2="335" stroke="#f43f5e" stroke-width="2" opacity="0.6" />
+              <line x1="400" y1="395" x2="100" y2="425" stroke="#f59e0b" stroke-width="1.8" opacity="0.6" />
+              <line x1="400" y1="395" x2="620" y2="335" stroke="#8b5cf6" stroke-width="1.8" opacity="0.6" />
+              <line x1="400" y1="230" x2="540" y2="430" stroke="#ec4899" stroke-width="1.6" opacity="0.65" />
+              <line x1="400" y1="230" x2="400" y2="65" stroke="#0ea5e9" stroke-width="2" opacity="0.65" />
+              <line x1="170" y1="120" x2="75" y2="55" stroke="#10b981" stroke-width="1.8" opacity="0.6" />
+              <line x1="620" y1="120" x2="725" y2="55" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line x1="620" y1="120" x2="730" y2="195" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line x1="620" y1="335" x2="725" y2="425" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3" />
+            </g>
+            <g font-size="10" font-weight="bold" fill="#f4f4f5" text-anchor="middle">
+              <rect x="383" y="302" width="34" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="400" y="314">171</text>
+              <rect x="275" y="275" width="28" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="289" y="287">93</text>
+              <rect x="386" y="112" width="28" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="400" y="124">68</text>
+              <rect x="498" y="275" width="28" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="512" y="287">44</text>
+              <rect x="498" y="166" width="28" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="512" y="178">38</text>
+              <rect x="275" y="166" width="28" height="16" rx="4" fill="#18181b" stroke="#3f3f46" /><text x="289" y="178">35</text>
+            </g>
+            <g class="lore-node" onclick="inspectLore('exams')"><circle cx="400" cy="230" r="46" fill="#f43f5e" /><text x="400" y="226" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Exams &amp;</text><text x="400" y="242" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Quizzes 🔥</text></g>
+            <g class="lore-node" onclick="inspectLore('orph')"><circle cx="400" cy="65" r="30" fill="#0ea5e9" /><text x="400" y="62" text-anchor="middle" fill="white" font-size="11" font-weight="bold">orph 📘</text><text x="400" y="76" text-anchor="middle" fill="white" font-size="10">37⭐ Notes</text></g>
+            <g class="lore-node" onclick="inspectLore('cso')"><circle cx="400" cy="395" r="34" fill="#e11d48" /><text x="400" y="392" text-anchor="middle" fill="white" font-size="11" font-weight="bold">CSCI 231</text><text x="400" y="406" text-anchor="middle" fill="white" font-size="10">657 msgs</text></g>
+            <g class="lore-node" onclick="inspectLore('reg')"><circle cx="170" cy="120" r="34" fill="#10b981" /><text x="170" y="117" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Registration</text><text x="170" y="131" text-anchor="middle" fill="white" font-size="10">&amp; HST/WCS</text></g>
+            <g class="lore-node" onclick="inspectLore('ardak')"><rect x="18" y="34" width="116" height="38" rx="19" fill="#f59e0b" /><text x="76" y="57" text-anchor="middle" fill="white" font-size="10" font-weight="bold">/ardak_kuyrdak 608×</text></g>
+            <g class="lore-node" onclick="inspectLore('hans')"><circle cx="620" cy="120" r="35" fill="#f59e0b" /><text x="620" y="117" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Hans &amp; Ben</text><text x="620" y="131" text-anchor="middle" fill="white" font-size="10">🎹 &amp; 🐐</text></g>
+            <g class="lore-node" onclick="inspectLore('detski')"><rect x="665" y="36" width="120" height="34" rx="17" fill="#f43f5e" /><text x="725" y="57" text-anchor="middle" fill="white" font-size="10" font-weight="bold">"Not Detski Sad"</text></g>
+            <g class="lore-node" onclick="inspectLore('hans_files')"><rect x="665" y="178" width="125" height="34" rx="17" fill="#10b981" /><text x="727" y="199" text-anchor="middle" fill="white" font-size="10" font-weight="bold">/release_hans_files</text></g>
+            <g class="lore-node" onclick="inspectLore('grades')"><circle cx="180" cy="335" r="34" fill="#f59e0b" /><text x="180" y="332" text-anchor="middle" fill="white" font-size="11" font-weight="bold">GPA / Retake</text><text x="180" y="346" text-anchor="middle" fill="white" font-size="10">580+ msgs</text></g>
+            <g class="lore-node" onclick="inspectLore('asset')"><rect x="25" y="406" width="145" height="36" rx="18" fill="#d97706" /><text x="97" y="428" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Asset &amp; Live Grade (44🔗)</text></g>
+            <g class="lore-node" onclick="inspectLore('hashim')"><circle cx="620" cy="335" r="35" fill="#8b5cf6" /><text x="620" y="332" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Hashim &amp;</text><text x="620" y="346" text-anchor="middle" fill="white" font-size="10">Shinnazar</text></g>
+            <g class="lore-node" onclick="inspectLore('aislop')"><rect x="475" y="412" width="130" height="34" rx="17" fill="#ec4899" /><text x="540" y="433" text-anchor="middle" fill="white" font-size="10" font-weight="bold">AI / Vibecode (1,703)</text></g>
+            <g class="lore-node" onclick="inspectLore('cerone')"><rect x="660" y="406" width="128" height="34" rx="17" fill="#10b981" /><text x="724" y="427" text-anchor="middle" fill="white" font-size="10" font-weight="bold">/cherone_peperone</text></g>
+          </svg>
+        </div>
+        <div id="lore-inspector" class="rounded-xl bg-black/50 border border-[#1db954]/50 p-3.5 text-xs">
+          <div class="text-[11px] uppercase tracking-wider text-[#1db954] font-bold">Lore Inspector</div>
+          <div id="lore-title" class="text-base font-bold mt-0.5">🔥 Exams & Quizzes — The Central Gravity Hub</div>
+          <div id="lore-meta" class="text-zinc-400 mt-0.5">171 links to CSO • 93 to GPA • 44 to Hashim/Shinnazar • 38 to Ben/Hans</div>
+          <div id="lore-body" class="text-zinc-200 mt-1.5">Every major arc in Can't shower '29 orbits exam stress, spiking velocity to 61 msgs/min and flooding bot commands.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">🔗 Strongest Topic Connections</div><div id="topic-links-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">🧵 Deepest Reply Threads</div><div id="threads-list" class="space-y-2 text-xs"></div></div>
+      </div>
+
+      <!-- 20-Month Deep Chronicles + Era Filters (Restored!) -->
+      <div class="card rounded-xl p-4 mb-4 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div class="font-bold text-sm">📜 20-Month Group Chronicles & Title Evolution</div>
+          <div class="flex flex-wrap gap-1 text-xs">
+            <button class="era-btn px-2.5 py-1 rounded-full card active" onclick="filterEra('all',this)">All</button>
+            <button class="era-btn px-2.5 py-1 rounded-full card" onclick="filterEra('era1',this)">🌱 Summer '25</button>
+            <button class="era-btn px-2.5 py-1 rounded-full card" onclick="filterEra('era2',this)">🍂 Fall '25</button>
+            <button class="era-btn px-2.5 py-1 rounded-full card" onclick="filterEra('era3',this)">❄️ Spring '26</button>
+            <button class="era-btn px-2.5 py-1 rounded-full card" onclick="filterEra('era4',this)">🔥 Fall '26</button>
+          </div>
+        </div>
+        <div class="text-xs p-2.5 rounded-lg bg-black/40 border border-zinc-800">
+          🏷️ <strong>Title Evolution:</strong> Computer Science 29' (Apr 21) → Computer Science ‘29 → <span class="text-[#1db954] font-bold">Can't Shower ‘29</span> (Jun 6) → Can't Shower or Study ‘29 (Dec 24) → WLL ‘29 (Apr 1 Fools!)
+        </div>
+        <div id="chronicles-list" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <!-- All 14 Bot Commands -->
+      <div class="card rounded-xl p-4"><div class="font-bold text-sm mb-3">🤖 Complete Bot Command Codex (All 14)</div><div id="codex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div></div>
+    </section>
+
+    <!-- ==================== TAB 9: POLLS, PINS & BELOVED/TRAGIC MSGS ==================== -->
+    <section class="tab-pane" id="tab-9">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">🗳️ Poll Hall of Fame (61 Polls)</div><div id="polls-list" class="space-y-2.5 text-xs"></div></div>
+        <div class="space-y-3">
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📢 Top Forwarded Channels</div><div id="channels-list" class="space-y-1 text-xs"></div></div>
+          <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">🔗 Top Shared Domains</div><div id="domains-list" class="space-y-1 text-xs"></div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📌 Pin Graveyard (Recent of 71 Pins)</div><div id="pins-list" class="space-y-1.5 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2">📚 Study Resources Shared</div><div id="study-urls-list" class="space-y-1.5 text-xs break-all"></div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">💖 Most Beloved Messages</div><div id="beloved-list" class="space-y-2 text-xs"></div></div>
+        <div class="card rounded-xl p-4"><div class="text-xs text-zinc-400 uppercase mb-2.5">💀 Most Tragic / Controversial (👎/😭)</div><div id="tragic-list" class="space-y-2 text-xs"></div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Story Mode Overlay -->
+  <div id="story-overlay" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full space-y-4">
+      <div class="flex gap-1" id="story-bars"></div>
+      <div id="story-card" class="rounded-2xl p-6 min-h-[340px] flex flex-col justify-between text-white shadow-2xl"></div>
+      <div class="flex justify-between items-center text-xs">
+        <button onclick="prevStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">← Prev</button>
+        <button onclick="closeStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700">✕ Close</button>
+        <button onclick="nextStory()" class="min-h-[40px] px-4 py-2 rounded-full bg-[#1db954] text-black font-bold">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const D = window.WRAPPED_DATA;
+    const LB_CFG = window.CS29_LEADERBOARD_CONFIG || { provider: 'local', endpoint: '', apiKey: '' };
+
+    function showTab(n) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + n).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    }
+
+    // ==================== CS29RILLION GAME & HYBRID LEADERBOARD ====================
+    let krState = { mode: 'daily', idx: 0, prompts: [], results: [], timerId: null, timeLeft: 25 };
+    const seededRandom = (seed) => {
+      let x = Math.sin(seed) * 10000;
+      return x - Math.floor(x);
+    };
+    function getTodaySeed() {
+      const d = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      return Number(d);
+    }
+    function pickPrompts(mode) {
+      const pool = [...D.krillionPrompts];
+      if (mode === 'daily') {
+        let seed = getTodaySeed();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(seededRandom(seed + i) * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      } else {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+      return pool.slice(0, 7);
+    }
+    function normAns(s) {
+      return (s || '').toLowerCase().trim().replace(/^[/@]+/, '').replace(/\s+/g, ' ');
+    }
+    function depthTier(pts) {
+      if (pts >= 92) return { name: 'One in a CS29rillion 💎', color: 'text-fuchsia-400', sq: '🟪' };
+      if (pts >= 75) return { name: 'Abyssal Deep Cut 🦑', color: 'text-cyan-400', sq: '🟦' };
+      if (pts >= 50) return { name: 'Twilight Zone 🌊', color: 'text-emerald-400', sq: '🟩' };
+      return { name: 'Plankton (Too Obvious) 🦐', color: 'text-amber-400', sq: '🟨' };
+    }
+    function renderKrIntro() {
+      clearInterval(krState.timerId);
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('kr-stage').innerHTML = `
+        <div class="text-center py-4 space-y-3">
+          <div class="text-4xl">🤿🌊</div>
+          <div class="text-lg font-bold">Dive Into Can't Shower '29 Lore</div>
+          <div class="text-xs text-zinc-300 max-w-md mx-auto">
+            You get <strong>7 prompts</strong> and <strong>25 seconds</strong> per prompt. Type any real answer from our 64,909-message chat history. Common answers stay near the surface; obscure deep cuts sink down to <strong>7,000m</strong>!
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button onclick="startKrillion('daily')" class="min-h-[42px] px-5 py-2 rounded-full bg-[#1db954] text-black font-bold text-xs">📅 Start Daily Dive (${today})</button>
+            <button onclick="startKrillion('practice')" class="min-h-[42px] px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">♾️ Endless Practice</button>
+          </div>
+        </div>`;
+    }
+    function startKrillion(mode) {
+      clearInterval(krState.timerId);
+      krState = { mode, idx: 0, prompts: pickPrompts(mode), results: [], timerId: null, timeLeft: 25 };
+      renderKrPrompt();
+    }
+    function renderKrPrompt() {
+      clearInterval(krState.timerId);
+      if (krState.idx >= krState.prompts.length) return renderKrSummary();
+      const p = krState.prompts[krState.idx];
+      krState.timeLeft = 25;
+      const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
+      document.getElementById('kr-stage').innerHTML = `
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-mono text-zinc-400">${krState.mode === 'daily' ? '📅 DAILY' : '♾️ PRACTICE'} • Prompt ${krState.idx + 1}/7</span>
+          <span class="font-mono font-bold text-cyan-400">Depth: ${totalDepth.toLocaleString()}m</span>
+        </div>
+        <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
+          <div id="kr-timer-bar" class="h-full bg-gradient-to-r from-[#1db954] to-cyan-400 transition-all duration-1000" style="width:100%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-mono text-zinc-400">
+          <span>⏱️ <span id="kr-sec">25</span>s remaining</span>
+          <span>1 pt = 10m depth</span>
+        </div>
+        <div class="py-2">
+          <div class="text-base sm:text-lg font-bold">${p.prompt}</div>
+          <div class="text-xs text-zinc-400 mt-0.5">💡 ${p.hint}</div>
+        </div>
+        <form onsubmit="event.preventDefault();submitKrAnswer()" class="flex flex-col sm:flex-row gap-2">
+          <input id="kr-input" type="text" autocomplete="off" placeholder="Type your answer..." class="flex-1 px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-cyan-400" />
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs">Dive ↓</button>
+        </form>
+        <div id="kr-feedback" class="hidden"></div>`;
+      setTimeout(() => { const inp = document.getElementById('kr-input'); if (inp) inp.focus(); }, 50);
+      krState.timerId = setInterval(() => {
+        krState.timeLeft--;
+        const sec = document.getElementById('kr-sec'), bar = document.getElementById('kr-timer-bar');
+        if (sec) sec.textContent = Math.max(0, krState.timeLeft);
+        if (bar) bar.style.width = Math.max(0, (krState.timeLeft / 25) * 100) + '%';
+        if (krState.timeLeft <= 0) submitKrAnswer(true);
+      }, 1000);
+    }
+    function submitKrAnswer(timedOut = false) {
+      clearInterval(krState.timerId);
+      const inp = document.getElementById('kr-input');
+      const raw = timedOut ? '' : (inp ? inp.value : '');
+      const q = normAns(raw);
+      const p = krState.prompts[krState.idx];
+      let match = null;
+      if (q) {
+        match = p.answers.find(a => a.aliases.some(al => normAns(al) === q))
+          || (q.length >= 4 ? p.answers.find(a => a.aliases.some(al => normAns(al).includes(q) || q.includes(normAns(al)))) : null);
+      }
+      const pts = match ? match.pts : 0;
+      const depth = pts * 10;
+      const tier = match ? depthTier(pts) : { name: timedOut ? 'Time Up! ⏳' : 'Missed! Surface 🫧', color: 'text-rose-400', sq: '🟥' };
+      krState.results.push({ prompt: p.prompt, input: raw || '—', match: match ? match.label : null, cnt: match ? match.cnt : 0, depth, tier });
+
+      const sampleDeep = [...p.answers].sort((a, b) => b.pts - a.pts).slice(0, 3).map(a => `${a.label} (${a.pts*10}m)`).join(', ');
+      const fb = document.getElementById('kr-feedback');
+      fb.className = 'p-3 rounded-xl bg-zinc-900 border border-zinc-700 space-y-1.5 text-xs';
+      fb.innerHTML = `
+        <div class="font-bold ${tier.color}">${tier.name} — +${depth}m</div>
+        <div>${match ? `Matched <strong>${match.label}</strong> (${match.cnt}× in chat)` : `No match for "${raw || 'empty'}"`}</div>
+        <div class="text-zinc-400">💎 Deepest possible here: ${sampleDeep}</div>
+        <button onclick="krState.idx++;renderKrPrompt()" class="mt-2 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#1db954] text-black font-bold">Next Prompt →</button>`;
+      fb.classList.remove('hidden');
+      if (inp) inp.disabled = true;
+    }
+    function renderKrSummary() {
+      const totalDepth = krState.results.reduce((s, r) => s + r.depth, 0);
+      const squares = krState.results.map(r => r.tier.sq).join('');
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('kr-stage').innerHTML = `
+        <div class="space-y-3">
+          <div class="text-center">
+            <div class="text-xs font-mono text-zinc-400">${krState.mode === 'daily' ? 'DAILY DIVE COMPLETE' : 'PRACTICE COMPLETE'}</div>
+            <div class="text-4xl font-black gradient-text font-mono mt-1">${totalDepth.toLocaleString()}m</div>
+            <div class="text-lg tracking-widest mt-1">${squares}</div>
+          </div>
+          <div class="space-y-1 text-xs max-h-48 overflow-y-auto">${krState.results.map((r,i)=>`<div class="flex justify-between p-1.5 rounded bg-zinc-900/80"><span class="truncate pr-2">${i+1}. ${r.match || r.input}</span><span class="font-mono ${r.tier.color} shrink-0">${r.depth}m</span></div>`).join('')}</div>
+          <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-zinc-800">
+            <input id="kr-nick" type="text" placeholder="Your name for Leaderboard..." class="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-xs" />
+            <button onclick="saveKrScore(${totalDepth}, '${squares}', '${today}')" class="min-h-[40px] px-4 py-2 rounded-lg bg-[#1db954] text-black font-bold text-xs">Save to Board</button>
+            <button onclick="copyKrShare(${totalDepth}, '${squares}', '${today}')" class="min-h-[40px] px-4 py-2 rounded-lg bg-violet-600 text-white font-bold text-xs">📋 Copy Score</button>
+          </div>
+          <div id="kr-save-status" class="text-xs text-emerald-400 hidden"></div>
+        </div>`;
+    }
+    function copyKrShare(depth, squares, today) {
+      const nick = (document.getElementById('kr-nick')?.value || 'Anon').trim();
+      const code = `CS29::${nick.replace(/[:\n]/g,'')}::${depth}::${today}`;
+      const msg = `🤿 CS29rillion (${today})\n${nick}: ${depth.toLocaleString()}m / 7,000m\n${squares}\nScore Code: ${code}`;
+      navigator.clipboard?.writeText(msg);
+      const st = document.getElementById('kr-save-status');
+      st.textContent = 'Copied Telegram scorecard & import code!'; st.classList.remove('hidden');
+    }
+
+    // Hybrid Leaderboard (LocalStorage + Seeded Benchmarks + Optional Cloud JSONBin/Supabase/Webhook)
+    const LB_KEY = 'cs29rillion_lb_v1';
+    const SEED_LB = [
+      { name: 'orph (Benchmark)', depth: 6150, date: '2026-11-28', tag: 'Legend' },
+      { name: 'Astolfo (Benchmark)', depth: 5480, date: '2026-11-28', tag: 'Bot' },
+      { name: 'nuri\'s leka (Benchmark)', depth: 5120, date: '2026-11-28', tag: 'Bot' },
+      { name: 'мейр (Benchmark)', depth: 4390, date: '2026-11-28', tag: 'Bot' },
+    ];
+    function getLocalBoard() {
+      try { return JSON.parse(localStorage.getItem(LB_KEY) || '[]'); } catch { return []; }
+    }
+    async function jsonbinFetch(url, method = 'GET', body = null) {
+      for (const hdr of ['X-Master-Key', 'X-Access-Key']) {
+        const headers = { [hdr]: LB_CFG.apiKey };
+        if (body) headers['Content-Type'] = 'application/json';
+        const res = await fetch(url, { method, headers, body });
+        if (res.ok) return await res.json();
+        if (res.status !== 401 && res.status !== 403) break;
+      }
+      return null;
+    }
+    async function fetchCloudBoard() {
+      if (!LB_CFG.endpoint || LB_CFG.provider === 'local') return [];
+      try {
+        let json = null;
+        if (LB_CFG.provider === 'jsonbin') {
+          json = await jsonbinFetch(LB_CFG.endpoint);
+        } else {
+          const headers = {};
+          if (LB_CFG.provider === 'supabase' && LB_CFG.apiKey) { headers['apikey'] = LB_CFG.apiKey; headers['Authorization'] = 'Bearer ' + LB_CFG.apiKey; }
+          const res = await fetch(LB_CFG.endpoint, { headers });
+          json = await res.json();
+        }
+        if (!json) return [];
+        const rec = json.record !== undefined ? json.record : json;
+        return Array.isArray(rec) ? rec : (Array.isArray(rec?.scores) ? rec.scores : []);
+      } catch { return []; }
+    }
+    async function pushCloudScore(entry) {
+      if (!LB_CFG.endpoint || LB_CFG.provider === 'local') return;
+      try {
+        if (LB_CFG.provider === 'jsonbin') {
+          const cur = await fetchCloudBoard();
+          const next = [...cur, entry].sort((a,b) => b.depth - a.depth).slice(0, 50);
+          await jsonbinFetch(LB_CFG.endpoint, 'PUT', JSON.stringify({ scores: next }));
+        } else if (LB_CFG.provider === 'supabase') {
+          await fetch(LB_CFG.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': LB_CFG.apiKey, 'Authorization': 'Bearer ' + LB_CFG.apiKey },
+            body: JSON.stringify(entry)
+          });
+        } else if (LB_CFG.provider === 'webhook') {
+          await fetch(LB_CFG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) });
+        }
+      } catch {}
+    }
+    async function saveKrScore(depth, squares, date) {
+      const name = (document.getElementById('kr-nick')?.value || 'Anon').trim().slice(0, 32);
+      const entry = { name, depth, date, tag: 'Player' };
+      const local = getLocalBoard();
+      local.push(entry);
+      localStorage.setItem(LB_KEY, JSON.stringify(local));
+      await pushCloudScore(entry);
+      await refreshLeaderboard();
+      const st = document.getElementById('kr-save-status');
+      st.textContent = LB_CFG.provider !== 'local' && LB_CFG.endpoint ? 'Saved to Cloud & Local Leaderboard!' : 'Saved to Local Leaderboard! Copy score code to share.';
+      st.classList.remove('hidden');
+    }
+    function importScoreCode() {
+      const raw = (document.getElementById('lb-import-input').value || '').trim();
+      const parts = raw.split('::');
+      const msg = document.getElementById('lb-import-msg');
+      if (parts.length < 4 || parts[0] !== 'CS29' || isNaN(Number(parts[2]))) {
+        msg.textContent = 'Invalid code. Format: CS29::name::depth::date'; msg.className = 'text-[11px] text-rose-400'; msg.classList.remove('hidden'); return;
+      }
+      const local = getLocalBoard();
+      local.push({ name: parts[1], depth: Math.min(7000, Number(parts[2])), date: parts[3], tag: 'Imported' });
+      localStorage.setItem(LB_KEY, JSON.stringify(local));
+      document.getElementById('lb-import-input').value = '';
+      msg.textContent = `Added ${parts[1]} (${parts[2]}m)!`; msg.className = 'text-[11px] text-emerald-400'; msg.classList.remove('hidden');
+      refreshLeaderboard();
+    }
+    async function refreshLeaderboard() {
+      const cloud = await fetchCloudBoard();
+      const isCloud = cloud.length > 0 || (LB_CFG.provider !== 'local' && LB_CFG.endpoint);
+      document.getElementById('lb-mode-badge').textContent = isCloud ? `Live Cloud (${LB_CFG.provider}) + Local` : 'Local + Benchmarks (Cloud ready in data.js)';
+      const seen = new Set();
+      const combined = [...SEED_LB, ...getLocalBoard(), ...cloud]
+        .filter(e => { const k = `${e.name}|${e.depth}|${e.date}`; if (seen.has(k)) return false; seen.add(k); return true; })
+        .sort((a,b) => b.depth - a.depth).slice(0, 20);
+      document.getElementById('kr-leaderboard').innerHTML = combined.map((e, i) => `
+        <div class="flex justify-between items-center p-2 rounded-lg bg-zinc-900/90 border border-zinc-800">
+          <span class="truncate pr-2"><span class="font-mono text-zinc-400 mr-1">${i<3?['🥇','🥈','🥉'][i]:(i+1)+'.'}</span><strong>${e.name}</strong> <span class="text-[10px] text-zinc-500">${e.date}</span></span>
+          <span class="font-mono font-bold text-cyan-400 shrink-0">${Number(e.depth).toLocaleString()}m</span>
+        </div>`).join('');
+    }
+    renderKrIntro();
+    refreshLeaderboard();
+
+    // ==================== 1. MY WRAPPED ====================
+    function populateMemberSelect(filter = '') {
+      const sel = document.getElementById('my-select'), q = filter.toLowerCase();
+      const filtered = D.members.filter(m => !q || m.name.toLowerCase().includes(q));
+      sel.innerHTML = filtered.map(m => `<option value="${m.rank}">#${m.rank} ${m.name} (${m.msgs})</option>`).join('');
+      if (filtered.length) renderMyWrapped();
+    }
+    function filterMemberSelect() { populateMemberSelect(document.getElementById('my-search').value); }
+    function renderMyWrapped() {
+      const rank = Number(document.getElementById('my-select').value);
+      const m = D.members.find(x => x.rank === rank) || D.members[0];
+      if (!m) return;
+      const pct = Math.max(1, Math.round((m.rank / 255) * 100));
+      const buddies = m.buddies.map(b => `${b.name} (${b.cnt}×)`).join(' • ') || 'Solo flyer';
+      const maxH = Math.max(...(m.hours || [1]), 1);
+      const clockBars = (m.hours || []).map((v, h) => `<div title="${h}:00 — ${v} msgs" class="flex-1 rounded-t" style="height:${Math.max(8, Math.round(v/maxH*100))}%;background:${(h>=2&&h<=5)?'#a855f7':(h>=19&&h<=22)?'#1db954':'#52525b'}"></div>`).join('');
+      document.getElementById('my-card').innerHTML = `
+        <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-950/70 via-zinc-900 to-purple-950/70 border border-zinc-700 space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div class="min-w-0">
+              <div class="text-xs uppercase tracking-widest text-[#1db954] font-bold font-mono">Rank #${m.rank} / 255 • Top ${pct}%</div>
+              <div class="text-xl sm:text-2xl font-black mt-0.5 break-words">${m.name}</div>
+              <div class="text-xs text-zinc-300 mt-1">🏷️ <span class="px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 font-mono">${m.mbti} • ${m.genre} • ${m.streak}d Streak</span></div>
+            </div>
+            <div class="text-right"><div class="text-2xl sm:text-3xl font-black text-[#1db954] font-mono">${m.msgs.toLocaleString()}</div><div class="text-xs text-zinc-400">messages</div></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+            <div class="bg-black/40 rounded-lg p-2.5"><div class="font-bold text-base font-mono">${m.streak}d</div><div class="text-zinc-400">Best Streak (${m.days}d tot)</div></div>
+            <div class="bg-black/40 rounded-lg p-2.5"><div class="font-bold text-base font-mono">${String(m.peakHr).padStart(2,'0')}:00</div><div class="text-zinc-400">Peak Hour</div></div>
+            <div class="bg-black/40 rounded-lg p-2.5"><div class="font-bold text-base font-mono">${m.medLat!==null?m.medLat+'s':'—'}</div><div class="text-zinc-400">Median Reply</div></div>
+            <div class="bg-black/40 rounded-lg p-2.5"><div class="font-bold text-base font-mono">${m.reactsRec}⭐</div><div class="text-zinc-400">Reacts Received</div></div>
+          </div>
+          <div class="bg-black/35 rounded-lg p-2.5">
+            <div class="flex justify-between text-xs text-zinc-400 mb-1"><span>🌙 24h Clock (00h→23h)</span><span>Ignored: ${m.ignoredPct}%</span></div>
+            <div class="flex items-end gap-0.5 h-10">${clockBars}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-black/30 rounded-lg p-2.5"><strong>🤝 Top Reply Buddies:</strong> <span class="text-zinc-300">${buddies}</span></div>
+            <div class="bg-black/30 rounded-lg p-2.5"><strong>📊 Habits:</strong> ${m.q} Qs • ${m.ans} ans • ${m.sw} swears • ${m.night} night ${m.sigWord?'• 🏷️ <strong>'+m.sigWord+'</strong>':''}</div>
+          </div>
+        </div>`;
+    }
+    populateMemberSelect();
+
+    // ==================== 2. OVERVIEW & FUNNIES ====================
+    function renderBarList(elId, items, labelKey, valKey, color) {
+      const el = document.getElementById(elId), max = Math.max(...items.map(i => i[valKey]), 1);
+      el.innerHTML = items.map(i => `
+        <div class="space-y-0.5 sm:space-y-0 sm:flex sm:items-center sm:gap-2">
+          <div class="flex justify-between sm:block sm:w-40 truncate text-zinc-300"><span>${i[labelKey]}</span><span class="sm:hidden font-mono font-bold">${i[valKey]}</span></div>
+          <div class="flex-1 bg-zinc-800 rounded-full h-2.5 overflow-hidden"><div class="h-full rounded-full" style="width:${(i[valKey]/max*100).toFixed(0)}%;background:${color}"></div></div>
+          <span class="hidden sm:inline w-10 text-right font-mono font-bold">${i[valKey]}</span>
+        </div>`).join('');
+    }
+    document.getElementById('semesters-grid').innerHTML = D.semesters.map(s=>`<div class="p-3 rounded-lg bg-zinc-900 border border-zinc-800"><div class="font-bold text-sm text-[#1db954]">${s.sem}</div><div class="text-zinc-300 mt-1">${s.msgs.toLocaleString()} msgs (${s.perDay}/day)</div><div class="text-zinc-400 mt-0.5">Swear: <strong>${s.swearPct}%</strong> • Night: ${s.nightPct}% • Panic: ${s.panicPct}%</div></div>`).join('');
+    document.getElementById('edit-shame').textContent = `${D.records.longestEditDelay.hrs} hrs (~200 days!) by ${D.records.longestEditDelay.by}`;
+    document.getElementById('smash-record').innerHTML = `🤣 <strong>Longest laugh:</strong> ${D.records.longestLaugh.len} chars (${D.records.longestLaugh.by}) • <strong>Longest "ааа":</strong> ${D.records.longestAaa.len} chars (${D.records.longestAaa.by})`;
+    renderBarList('dejavu-chart', D.dejaVu, 'name', 'cnt', '#f59e0b');
+    renderBarList('ostech-chart', D.osTech, 'name', 'cnt', '#22d3ee');
+    renderBarList('obsessions-chart', [
+      {name:'GPA / Grades',cnt:580},{name:'Deadlines',cnt:242},{name:'Retakes',cnt:130},{name:'Степа (Stipend)',cnt:96},
+      {name:'Sleep / Недосып',cnt:58},{name:'ChatGPT / AI',cnt:54},{name:'Coffee / Energy',cnt:41},{name:'Shower / Мыться 🚿',cnt:34}
+    ], 'name', 'cnt', '#1db954');
+    document.getElementById('campus-list').innerHTML = D.campusLocs.map(x=>`<div class="flex justify-between"><span>${x.name}</span><span class="font-mono text-zinc-400">${x.cnt}</span></div>`).join('');
+    document.getElementById('bag-list').innerHTML = D.examBag.map(x=>`<div class="flex justify-between"><span>${x.name}</span><span class="font-mono text-zinc-400">${x.cnt}</span></div>`).join('');
+    document.getElementById('lang-list').innerHTML = D.langs.map(x=>`<div class="flex justify-between"><span>${x.name}</span><span class="font-mono text-zinc-400">${x.cnt.toLocaleString()}</span></div>`).join('');
+    document.getElementById('media-list').innerHTML = D.media.map(x=>`<div class="flex justify-between"><span>${x.name}</span><span class="font-mono text-zinc-400">${x.cnt.toLocaleString()}</span></div>`).join('');
+    document.getElementById('top-words-cloud').innerHTML = D.topWords.map(w=>`<span class="px-2 py-0.5 rounded bg-zinc-800 text-xs">${w.w} <span class="text-zinc-400 font-mono">${w.cnt}</span></span>`).join('');
+    document.getElementById('top-react-emojis').innerHTML = D.topReactEmojis.map(r=>`<div><div class="text-lg">${r.e}</div><div class="font-mono text-zinc-400">${r.cnt.toLocaleString()}</div></div>`).join('');
+
+    // ==================== 3. TIME & SOCIAL (RESTORED) ====================
+    const maxHr = Math.max(...D.hourHist, 1);
+    document.getElementById('hour-chart').innerHTML = D.hourHist.map((v,i)=>`<div class="flex items-center gap-1.5 text-[11px]"><span class="w-8 font-mono text-zinc-400">${String(i).padStart(2,'0')}h</span><div class="flex-1 bg-zinc-800 rounded h-2 overflow-hidden"><div class="h-full rounded" style="width:${(v/maxHr*100).toFixed(0)}%;background:${(i>=19&&i<=22)?'#1db954':(i>=2&&i<=6)?'#8b5cf6':'#22d3ee'}"></div></div><span class="w-10 text-right font-mono">${v}</span></div>`).join('');
+    const maxWd = Math.max(...D.weekdayHist.map(w=>w.msgs), 1);
+    document.getElementById('weekday-chart').innerHTML = D.weekdayHist.map(w=>`<div class="flex items-center gap-2 text-xs"><span class="w-8 font-mono text-zinc-400">${w.day}</span><div class="flex-1 bg-zinc-800 rounded h-3 overflow-hidden"><div class="h-full rounded" style="width:${(w.msgs/maxWd*100).toFixed(0)}%;background:${w.day==='Thu'?'#f43f5e':w.day==='Sun'?'#1db954':'#22d3ee'}"></div></div><span class="w-14 text-right font-mono">${w.msgs.toLocaleString()}</span></div>`).join('');
+    document.getElementById('busiest-days-list').innerHTML = D.busiestDays.map((d,i)=>`<div class="flex justify-between"><span>${i+1}. ${d.day}</span><span class="font-mono text-rose-400">${d.cnt.toLocaleString()} msgs</span></div>`).join('');
+    renderBarList('ai-month-chart', D.aiByMonth.slice(-8), 'm', 'cnt', '#ec4899');
+    const maxMo = Math.max(...D.monthlyHist.map(m=>m.v), 1);
+    document.getElementById('month-rollercoaster').innerHTML = D.monthlyHist.map(m=>`<div class="flex items-center gap-2 text-[11px]"><span class="w-14 font-mono text-zinc-400">${m.m}</span><div class="flex-1 bg-zinc-800 rounded h-2.5 overflow-hidden"><div class="h-full rounded" style="width:${(m.v/maxMo*100).toFixed(0)}%;background:${m.v>7000?'#f43f5e':m.v<500?'#8b5cf6':'#1db954'}"></div></div><span class="w-12 text-right font-mono">${m.v.toLocaleString()}</span></div>`).join('');
+    renderBarList('top15-chatters', D.members.slice(0,15), 'name', 'msgs', '#1db954');
+    document.getElementById('reply-bffs-list').innerHTML = D.replyBffs.map(b=>`<div class="flex justify-between"><span class="truncate pr-2">${b.pair}</span><span class="font-mono text-cyan-400">${b.cnt}</span></div>`).join('');
+    document.getElementById('react-rec-list').innerHTML = D.reactReceivers.map((r,i)=>`<div class="flex justify-between"><span class="truncate pr-1">${i+1}. ${r.name}</span><span class="font-mono text-[#1db954]">${r.cnt}</span></div>`).join('');
+    document.getElementById('react-giv-list').innerHTML = D.reactGivers.map((r,i)=>`<div class="flex justify-between"><span class="truncate pr-1">${i+1}. ${r.name}</span><span class="font-mono text-violet-400">${r.cnt}</span></div>`).join('');
+
+    // ==================== 4. MONTHLY TOP 10 & DRAMA ====================
+    const mSel = document.getElementById('month-select'), monthsKeys = Object.keys(D.monthlyTop10).sort();
+    mSel.innerHTML = monthsKeys.map(m=>`<option value="${m}" ${m==='2026-09'?'selected':''}>${m}</option>`).join('');
+    function renderMonthTop10() {
+      const list = D.monthlyTop10[mSel.value] || [], max = list[0]?list[0].msgs:1;
+      document.getElementById('month-top10-list').innerHTML = list.map((u,i)=>`<div class="flex items-center gap-2"><span class="w-6 font-mono text-zinc-400">${i<3?['🥇','🥈','🥉'][i]:(i+1)+'.'}</span><span class="w-36 sm:w-44 truncate">${u.name}</span><div class="flex-1 bg-zinc-800 rounded-full h-3 overflow-hidden"><div class="h-full rounded-full bg-[#1db954]" style="width:${(u.msgs/max*100).toFixed(0)}%"></div></div><span class="w-12 text-right font-mono">${u.msgs}</span></div>`).join('');
+    }
+    renderMonthTop10();
+    document.getElementById('streak-list').innerHTML = D.streakLeaders.map((s,i)=>`<div class="flex justify-between"><span class="truncate pr-2">${i+1}. ${s.name}</span><span class="font-mono text-[#1db954]">${s.streak}d (${s.days} tot)</span></div>`).join('');
+    document.getElementById('fast-list').innerHTML = D.fastLeaders.map((f,i)=>`<div class="flex justify-between"><span class="truncate pr-2">${i+1}. ${f.name}</span><span class="font-mono text-cyan-400">${f.lat}s</span></div>`).join('');
+    document.getElementById('everymonth-list').innerHTML = D.everyMonthLeaders.map((e,i)=>`<div class="flex justify-between"><span class="truncate pr-2">${i+1}. ${e.name}</span><span class="font-mono text-amber-400">${e.months}/20 mos</span></div>`).join('');
+    document.getElementById('improved-list').innerHTML = D.improved.map(x=>`<div class="flex justify-between"><span class="truncate pr-2">${x.name}</span><span class="font-mono text-[#1db954]">${x.f25}→${x.f26} (+${x.gain})</span></div>`).join('');
+    document.getElementById('retired-list').innerHTML = D.retired.map(x=>`<div class="flex justify-between"><span class="truncate pr-2">${x.name}</span><span class="font-mono text-zinc-400">${x.f25}→${x.f26}</span></div>`).join('');
+    document.getElementById('ignored-list').innerHTML = D.ignoredLeaders.map(x=>`<div class="flex justify-between"><span class="truncate pr-2">${x.name}</span><span class="font-mono text-rose-400">${x.pct}% ignored</span></div>`).join('');
+    document.getElementById('vanished-list').innerHTML = D.vanished.map(v=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${v.name} (${v.msgs25}m)</span><span class="text-zinc-400">${v.lastDate}</span></div><div class="italic text-zinc-400 truncate">"${v.lastMsg}"</div></div>`).join('');
+    document.getElementById('debates-list').innerHTML = D.debates.map(d=>`<div class="flex justify-between"><span class="truncate pr-2">${d.pair}</span><span class="font-mono text-amber-400">${d.cnt} fast replies</span></div>`).join('');
+    document.getElementById('ratios-list').innerHTML = D.ratios.slice(0,3).map(r=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><strong>${r.by} (${r.reacts}⭐)</strong> ratio'd ${r.origBy} (${r.origReacts}⭐): <span class="italic text-zinc-400">"${r.text}"</span></div>`).join('');
+
+    // ==================== 5. 28 AWARDS ====================
+    const awards = [
+      {i:'🤬',t:'Sailor Mouth',w:'мейр',s:'306 swears (8.6%)'},{i:'🌶️',t:'Swear Density',w:'youz3l',s:'18.1% of msgs have swears'},
+      {i:'😇',t:'Purest Soul',w:'Adilkhan D',s:'0 swears in 1,667 msgs!'},{i:'⚡',t:'Fastest Fingers',w:'5ilvi9',s:'17s median reply time'},
+      {i:'🔥',t:'Ironman Streak',w:'мейр',s:'18 consecutive days (304 tot)'},{i:'🌅',t:'First to Wake',w:D.records.firstWake,s:D.records.firstWakeCnt+' mornings first'},
+      {i:'🦉',t:'Night Owl',w:'Моля',s:'180 msgs at 2–5 AM'},{i:'🚀',t:'Most Improved',w:'Astolfo the Saint',s:'508 (F25) → 2,297 (F26)'},
+      {i:'🎤',t:'Monologue King',w:'S',s:'91 consecutive msgs'},{i:'❓',t:'Question Machine',w:'шыши мыши',s:'342 questions asked'},
+      {i:'🎓',t:'Homework Hero',w:'Astolfo the Saint',s:'424 answers to Qs'},{i:'📢',t:'CAPSLOCK WARRIOR',w:"nuri's leka",s:'35 all-caps outbursts'},
+      {i:'😂',t:'Chief Laugher',w:'Eldorado',s:'71 laughing msgs'},{i:'🙏',t:'Gratitude Monarch',w:"nuri's leka",s:'38 thank-yous'},
+      {i:'✏️',t:'Perfectionist',w:'Astolfo the Saint',s:'826 edited msgs'},{i:'🕰️',t:'Edit of Shame',w:'Serik',s:'Edited 4,790 hrs later!'},
+      {i:'📜',t:'Essay Writer',w:'Bota',s:'82 chars avg length'},{i:'⚡',t:'One-Liner Sniper',w:'тракторбек228',s:'14 chars avg (1,091 msgs)'},
+      {i:'👯',t:'Double Texter',w:"nuri's leka",s:'1,533 consecutive texts'},{i:'🎬',t:'Media Monarch',w:"nuri's leka",s:'350 photos/stickers/files'},
+      {i:'🎨',t:'Sticker Addict',w:'Eldorado',s:'192 stickers sent'},{i:'😭',t:'Drama / Sad Boi',w:"nuri's leka",s:'58 crying/sad msgs'},
+      {i:'📖',t:'Biggest Vocab',w:'Astolfo the Saint',s:'6,763 unique words'},{i:'🏖️',t:'Weekend Tie',w:'S & мейр',s:'420 weekend msgs each'},
+      {i:'💻',t:'StackOverflow Energy',w:'Нұржүзбай🇰🇿⚔️',s:'Most code drops'},{i:'🪞',t:'Self-Reply King',w:'Моля',s:'253 replies to self'},
+      {i:'🤣',t:'Longest Laugh',w:D.records.longestLaugh.by,s:D.records.longestLaugh.len+' chars хахах'},
+      {i:'😱',t:'Longest Scream',w:D.records.longestAaa.by,s:D.records.longestAaa.len+' chars ааааа'},
+    ];
+    document.getElementById('awards-grid').innerHTML = awards.map(a=>`<div class="card rounded-xl p-3 text-center"><div class="text-2xl">${a.i}</div><div class="text-xs text-zinc-400 uppercase mt-1">${a.t}</div><div class="font-bold text-sm mt-0.5">${a.w}</div><div class="text-xs text-zinc-400">${a.s}</div></div>`).join('');
+
+    // ==================== 6. PROFS & COURSES ====================
+    document.getElementById('prof-list').innerHTML = D.profs.map((p,i)=>{
+      const pct = Math.min(100, Math.max(8, (p.score + 10) * 3));
+      const col = p.score > 8 ? '#1db954' : p.score > 0 ? '#22d3ee' : p.score === 0 ? '#71717a' : '#f43f5e';
+      return `<div class="card rounded-xl p-3 text-xs"><div class="flex items-start gap-3"><div class="text-2xl">${p.emoji}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm">${i<3?['🥇 ','🥈 ','🥉 '][i]:''}${p.name}</div><div class="text-zinc-400">${p.course} • ${p.mentions}m • +${p.pos}/-${p.neg} (${p.score}%)</div><div class="w-full bg-zinc-800 rounded-full h-1.5 my-1.5"><div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div></div><div class="italic text-zinc-300">${p.verdict} — "${p.quote}"</div></div></div></div>`;
+    }).join('');
+    document.getElementById('courses-list').innerHTML = [
+      {n:'CSCI 231 (CSO)',m:657,p:23,ng:19,v:'🔥 Public Enemy #1 — "ксо заебка"'},
+      {n:'CSCI 235 / PL',m:527,p:11,ng:11,v:'⚔️ Respectfully Feared — "самое сложное"'},
+      {n:'WCS / HOK',m:492,p:51,ng:43,v:'🎭 Endless "WCS vs HST?" debates'},
+      {n:'MATH / Calc',m:320,p:17,ng:6,v:'📐 Calc 1 easy, Calc 2 pain'},
+      {n:'PHYS 161/162',m:252,p:5,ng:9,v:'⚡ "типо дропнуть физику"'},
+      {n:'HST',m:117,p:9,ng:9,v:'🔥 Burned 39× (/burn_hst)'},
+      {n:'CSCI 151',m:92,p:5,ng:3,v:'🐣 Freshman Rite of Passage'},
+      {n:'CSCI 152',m:78,p:1,ng:3,v:'💀 Reality check after 151'},
+      {n:'CHEM 100',m:23,p:3,ng:0,v:'🧪 Hidden Free-A Gem (+3/-0)'},
+    ].map(c=>`<div class="card rounded-xl p-3 text-xs"><div class="flex justify-between font-bold text-sm"><span>${c.n}</span><span class="font-mono text-[#1db954]">${c.m}m (+${c.p}/-${c.ng})</span></div><div class="w-full bg-rose-500/70 rounded-full h-1.5 my-1.5 overflow-hidden"><div class="h-full bg-[#1db954]" style="width:${Math.round(c.p/(c.p+c.ng)*100)}%"></div></div><div class="text-zinc-400">${c.v}</div></div>`).join('');
+
+    // ==================== 7. MBTI 4x4 & FULL LIST ====================
+    const mbtiMeta = {
+      ENTJ:{t:'Commanders',temp:'NT',c:'#a855f7'}, INTJ:{t:'Masterminds',temp:'NT',c:'#a855f7'}, ENTP:{t:'Debaters',temp:'NT',c:'#a855f7'}, INTP:{t:'Analysts',temp:'NT',c:'#a855f7'},
+      ENFJ:{t:'Mentors',temp:'NF',c:'#1db954'}, INFJ:{t:'Observers',temp:'NF',c:'#1db954'}, ENFP:{t:'Meme Sparks',temp:'NF',c:'#1db954'}, INFP:{t:'Night Owls',temp:'NF',c:'#1db954'},
+      ESTJ:{t:'Realists',temp:'SJ',c:'#22d3ee'}, ISTJ:{t:'Tech Purists',temp:'SJ',c:'#22d3ee'}, ESFJ:{t:'Social Glue',temp:'SJ',c:'#22d3ee'}, ISFJ:{t:'Caretakers',temp:'SJ',c:'#22d3ee'},
+      ESTP:{t:'Live-in-Chat',temp:'SP',c:'#f59e0b'}, ISTP:{t:'Troubleshooters',temp:'SP',c:'#f59e0b'}, ESFP:{t:'Hype Squad',temp:'SP',c:'#f59e0b'}, ISFP:{t:'Blunt Ghosts',temp:'SP',c:'#f59e0b'}
+    };
+    const byMbti = {}; Object.keys(mbtiMeta).forEach(k=>byMbti[k]=[]);
+    D.members.forEach(m=>{ if(byMbti[m.mbti]) byMbti[m.mbti].push(m); });
+    document.getElementById('lurker-cnt').textContent = D.lurkerCount;
+    let activeTemp = 'ALL';
+    function setMbtiView(v) {
+      document.getElementById('view-grid-btn').classList.toggle('active', v==='grid');
+      document.getElementById('view-list-btn').classList.toggle('active', v==='list');
+      document.getElementById('mbti-compact-grid').classList.toggle('hidden', v!=='grid');
+      document.getElementById('mbti-list-wrapper').classList.toggle('hidden', v!=='list');
+    }
+    function setTemp(t, btn) {
+      activeTemp = t;
+      document.querySelectorAll('.temp-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMBTI();
+    }
+    function openMbtiModal(type) {
+      const meta = mbtiMeta[type], list = byMbti[type]||[];
+      document.getElementById('modal-badge').textContent=type; document.getElementById('modal-badge').style.background=meta.c;
+      document.getElementById('modal-title').textContent=`${meta.t} (${list.length})`;
+      document.getElementById('modal-desc').textContent=`All ${list.length} members classified as ${type}`;
+      document.getElementById('modal-members').innerHTML=list.map((m,i)=>`<div class="flex justify-between py-1 border-b border-zinc-800"><span>${i+1}. <strong>${m.name}</strong></span><span class="font-mono text-zinc-400">${m.msgs}m • ${m.streak}d</span></div>`).join('');
+      document.getElementById('mbti-modal').classList.remove('hidden');
+    }
+    function closeMbtiModal() { document.getElementById('mbti-modal').classList.add('hidden'); }
+    function renderMBTI() {
+      const q = document.getElementById('mbti-search').value.toLowerCase().trim();
+      document.getElementById('mbti-compact-grid').innerHTML = Object.keys(mbtiMeta).map(type => {
+        const meta = mbtiMeta[type], all = byMbti[type]||[];
+        const hits = all.filter(m=>!q||m.name.toLowerCase().includes(q)||type.toLowerCase().includes(q));
+        const dim = (q&&!hits.length)?'opacity:0.25':'';
+        const top3 = (q?hits:all).slice(0,3).map(m=>`<div class="flex justify-between text-xs"><span class="truncate pr-1">${m.name}</span><span class="font-mono text-zinc-400">${m.msgs}</span></div>`).join('');
+        return `<div onclick="openMbtiModal('${type}')" style="${dim}" class="cursor-pointer card hover:border-[#1db954] rounded-lg p-2.5 flex flex-col justify-between"><div><div class="flex justify-between items-center mb-1"><span class="px-1.5 py-0.5 rounded font-mono font-black text-xs text-black" style="background:${meta.c}">${type}</span><span class="text-xs font-mono text-zinc-400">${all.length}</span></div><div class="text-xs font-semibold truncate mb-1">${meta.t}</div><div class="space-y-0.5">${top3}</div></div><div class="text-xs text-[#1db954] mt-1">${all.length>3?'+'+(all.length-3)+' more →':'Inspect →'}</div></div>`;
+      }).join('');
+
+      document.getElementById('mbti-full-grid').innerHTML = Object.keys(mbtiMeta).filter(type => {
+        const meta = mbtiMeta[type];
+        if (activeTemp !== 'ALL' && meta.temp !== activeTemp) return false;
+        const hits = (byMbti[type]||[]).filter(m=>!q||m.name.toLowerCase().includes(q)||type.toLowerCase().includes(q));
+        return !q || hits.length > 0;
+      }).map(type => {
+        const meta = mbtiMeta[type];
+        const hits = (byMbti[type]||[]).filter(m=>!q||m.name.toLowerCase().includes(q)||type.toLowerCase().includes(q));
+        return `<div class="card rounded-xl p-4"><div class="flex justify-between items-center mb-2"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded font-mono font-black text-xs text-black" style="background:${meta.c}">${type}</span><span class="font-bold text-sm">${meta.t}</span></div><span class="text-xs font-mono text-zinc-400">${hits.length}</span></div><div class="max-h-52 overflow-y-auto space-y-1 text-xs">${hits.map(m=>`<div class="flex justify-between py-0.5 border-b border-zinc-800/50"><span class="truncate pr-2">${m.name}</span><span class="font-mono text-zinc-400 shrink-0">${m.msgs}m • ${m.ans}a • ${m.reactsRec}⭐</span></div>`).join('')}</div></div>`;
+      }).join('');
+    }
+    renderMBTI();
+
+    // ==================== 8. QUIZ, LORE MAP, 20-MONTH CHRONICLES, 14 CODEX ====================
+    const quizData = [
+      {q:'"this is university, not detski sad"',opts:['Hans de Nivelle','Ben Tyler','Ardak','Hashim Ali'],a:0},
+      {q:'"Мы 8 битные нахуй"',opts:['Расул / Rassul','Astolfo the Saint','мейр','Eldorado'],a:0},
+      {q:'"украл грант у первашей 🤩"',opts:['orph','li','S','Nurassyl Meirambay'],a:1},
+      {q:'"taking diana as my hst prof was probably one of the biggest mistakes in my life🩷"',opts:['Моля','ab',"nuri's leka",'Hululu'],a:1},
+      {q:'"Ни один не назвал гороховый("',opts:['Astolfo the Saint','mysticmans499','тракторбек228','raimo'],a:0},
+      {q:'"Ben is the goat, he\'ll do it"',opts:['S','Eldorado','Adilkhan D','Skobka'],a:0},
+      {q:'"...i always do my labs without AI... my name is Aldiyar B."',opts:["nuri's leka",'orph','мейр','Zhasulan 🍃'],a:0},
+      {q:'"Сначала резы мидки, потом сурвей😈"',opts:['QazAutoJol','Darkhan','Beks','macdriver'],a:0},
+    ];
+    let qIdx=0, qScore=0, qAns=0;
+    function renderQuiz() {
+      const box = document.getElementById('quiz-box');
+      if (qIdx >= quizData.length) { box.innerHTML = `<div class="p-3 rounded-lg bg-zinc-900 text-center"><div class="text-lg font-bold text-[#1db954]">Quiz Complete: ${qScore} / ${quizData.length}!</div><button onclick="qIdx=0;qScore=0;qAns=0;renderQuiz()" class="mt-2 px-3 py-1 rounded bg-[#1db954] text-black font-bold">Play Again</button></div>`; return; }
+      const c = quizData[qIdx];
+      box.innerHTML = `<div class="text-sm font-semibold italic">${c.q}</div><div class="grid grid-cols-2 gap-2">${c.opts.map((o,i)=>`<button onclick="answerQuiz(${i})" class="min-h-[40px] p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-left">${o}</button>`).join('')}</div>`;
+      document.getElementById('quiz-score').textContent = `Score: ${qScore} / ${qAns}`;
+    }
+    function answerQuiz(i) { qAns++; if (i===quizData[qIdx].a) qScore++; qIdx++; renderQuiz(); }
+    renderQuiz();
+
+    const loreData = {
+      exams:{t:'🔥 Exams & Quizzes — Central Hub',m:'171 links to CSO • 93 to GPA • 44 to Hashim/Shinnazar',b:'Every major arc orbits exam stress, spiking velocity to 61 msgs/min and flooding bot commands.'},
+      orph:{t:'📘 orph — Patron Saint of Notes',m:'37⭐ #1 Most Reacted Message • /orph_save_us (18×)',b:'Dropped CSCI 151 & 152 notes that saved hundreds of students during quiz panic.'},
+      cso:{t:'💀 CSCI 231 (CSO) — Public Enemy #1',m:'657 mentions • 171 links to Exams',b:'Dominated Fall 2026. мейр literally put the CSCI 231 Final Exam room in his display name.'},
+      reg:{t:'📅 Registration & HST/WCS Wars',m:'68 links to HST/WCS • 42 to GPA',b:'Produces 1,400+ msg/day surges every August & January as students hunt sections.'},
+      ardak:{t:'🍖 Ardak Kuyrdak',m:'608× /ardak_kuyrdak • Born Aug 20, 2025 by Fade',b:'Driven by sagoosesus (66×), мейр (46×), and Darkhan (39×).'},
+      hans:{t:'🎹 Hans (Johannes / Jean) de Nivelle & Ben Tyler',m:'38 links to Exams • Driven by nuri\'s leka (80×)',b:'Hans ("not detski sad" + piano) and Ben ("the goat" + Ubuntu) — iconic CSCI 152/231 duo.'},
+      detski:{t:'📖 "This is university, not detski sad"',m:'Quoted Jun 6, 2025 by Alertu',b:'Hans de Nivelle\'s legendary Piazza quote passed down from older CS cohorts.'},
+      hans_files:{t:'📂 /release_the_hans_files (16×)',m:'Coined May 10, 2026 by Eldorado',b:'Rallying cry during Spring 2026 finals prep.'},
+      grades:{t:'📉 GPA, Retakes & Curves',m:'93 links to Exams • 580+ msgs',b:'Curves, partial-credit letters, and retake anxiety.'},
+      asset:{t:'🦁 Asset (Berdibek) & Live Grading',m:'138 mentions • 44 links to Grades',b:'Praised ("Асет легенда") and feared during Fall 2026 similarity checks.'},
+      hashim:{t:'⚡ Hashim Ali & Shinnazar',m:'44 links to Exams • 20 to CSO',b:'Students constantly cross-check Hashim\'s theory ("зверь") with Shinnazar\'s slides.'},
+      aislop:{t:'🤖 Aislop & Vibecoding',m:'1,703 AI msgs • 17 links to Exams',b:'From Ben calling vibecoders "aislop" to nuri\'s leka\'s sarcastic "Aldiyar B." pledge.'},
+      cerone:{t:'🍕 Antonio Cerone (/cherone_peperone)',m:'41 mentions • 29 command uses',b:'Immortalized Nov 7, 2025 by Zhasulan 🍃.'}
+    };
+    function inspectLore(k) {
+      const d = loreData[k]; if(!d) return;
+      document.getElementById('lore-title').textContent=d.t; document.getElementById('lore-meta').textContent=d.m; document.getElementById('lore-body').textContent=d.b;
+    }
+
+    renderBarList('topic-links-list', [{n:'CSCI 231/CSO ↔ Exams',c:171},{n:'Exams ↔ Grades/GPA',c:93},{n:'HST/WCS ↔ Registration',c:68},{n:'Exams ↔ Hashim/Shinnazar',c:44},{n:'Asset ↔ Grades',c:44},{n:'Ben/Hans ↔ Exams',c:38},{n:'AI ↔ Exams',c:17}], 'n', 'c', '#a855f7');
+    document.getElementById('threads-list').innerHTML = [
+      '1. <strong>Нұржүзбай🇰🇿⚔️</strong> (112 msgs, 30 ppl) — NUET & IELTS list (Jun 6, 2025)',
+      '2. <strong>Astolfo the Saint</strong> (37 msgs, 14 ppl) — Pea soup debate (Dec 26, 2025)',
+      '3. <strong>orph</strong> (35 msgs, 16 ppl) — CSCI 152 notes drop (Feb 5, 2026)',
+      '4. <strong>sagoosesus</strong> (34 msgs, 9 ppl) — Midterm 1 panic (Oct 1, 2025)',
+      '5. <strong>li</strong> (30 msgs, 12 ppl) — Grant meme (May 15, 2026)',
+      '6. <strong>Skobka</strong> (28 msgs, 8 ppl) — C string \\0 debugging (Nov 7, 2025)'
+    ].map(t=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800">${t}</div>`).join('');
+
+    const chronicles = [
+      {era:'era1',d:'Apr 2025 (419)',t:'🐣 Genesis',e:'Migrated Apr 21. Zhasulan 🍃 jokes "Can\'t shower 29" (12⭐).'},
+      {era:'era1',d:'May 2025 (107)',t:'🤫 Great Silence',e:'Longest silence: 10d 23h (May 8–19), bookended by Ädılet.'},
+      {era:'era1',d:'Jun 2025 (1,685)',t:'🚿 Renamed "Can\'t Shower ‘29"',e:'Jun 6: Ädılet renames chat. Alertu drops "not detski sad" lore.'},
+      {era:'era1',d:'Jul 2025 (429)',t:'📝 Contracts',e:'Waiting for NU contracts ("договор на Hugging Face?" 13⭐).'},
+      {era:'era1',d:'Aug 2025 (7,434🔥)',t:'🌪️ Registration & Ardak Kuyrdak',e:'Aug 13 (1,402m). Aug 20: /ardak_kuyrdak born. Aug 22: "Мы 8 битные" (29⭐).'},
+      {era:'era2',d:'Sep 2025 (2,142)',t:'📅 Freshman Fall',e:'Sep 22: "27 сентября всем норм?" gets 21 👎 (most-downvoted).'},
+      {era:'era2',d:'Oct 2025 (3,047)',t:'💥 Oct 1 Peak (1,436m)',e:'Midterm 1 wave + first "вам степа упала?" check (Oct 24).'},
+      {era:'era2',d:'Nov 2025 (3,299)',t:'⚔️ Bot Command Golden Age',e:'/yerlan_paluan, /cherone_peperone, /samat_deputat, /burn_hst born.'},
+      {era:'era2',d:'Dec 2025 (8,616🔥)',t:'🚨 61 Msgs/Min Finals',e:'Dec 5 (1,346m), Dec 6 (61/min!). Dec 24: "Can\'t Shower or Study ‘29".'},
+      {era:'era3',d:'Jan 2026 (2,117)',t:'🐧 Ubuntu & Aislop',e:'Ben calls vibecoders "aislop". "Степа всем упала?" (31⭐).'},
+      {era:'era3',d:'Feb 2026 (4,301)',t:'📘 orph Notes Record (37⭐)',e:'Feb 5: #1 beloved msg ever. Feb 11: Women in STEM post (28❤️).'},
+      {era:'era3',d:'Mar 2026 (1,742)',t:'🙏 /orph_save_us',e:'Mar 25: мейр coins /orph_save_us before CSCI 152 quiz.'},
+      {era:'era3',d:'Apr 2026 (4,345)',t:'🃏 April Fools "WLL ‘29"',e:'Apr 1: ab renames chat "WLL ‘29". Apr 16 (1,169m) & Apr 29 (1,119m).'},
+      {era:'era3',d:'May 2026 (2,970)',t:'🏆 Grant Meme & Hans Files',e:'May 10: /release_the_hans_files. May 15: "украл грант" (30⭐).'},
+      {era:'era3',d:'Jun–Jul 2026 (618)',t:'🏖️ Summer Break',e:'Post-freshman hibernation (~10 msgs/day).'},
+      {era:'era4',d:'Aug 2026 (3,119)',t:'⚡ Sophomore Return',e:'Hashim Ali scouting begins ("HASHIM ALI норм проф?").'},
+      {era:'era4',d:'Sep 2026 (8,612🔥)',t:'💀 CSO & PL Apocalypse',e:'Highest daily avg (287/day)! Sep 8 (1,204m). Hashim ("зверь") & Shinnazar.'},
+      {era:'era4',d:'Oct 2026 (4,478)',t:'🎩 Astana Ball & Midterm II',e:'/103 & /bered_eken coined. Oct 29 (1,073m) Midterm II surge.'},
+      {era:'era4',d:'Nov 2026 (5,327)',t:'🔍 Live Grading & Similarity',e:'Nov 11: "Aldiyar B." pledge (22⭐). Nov 26: Asset similarity check (17😭).'},
+    ];
+    function renderChronicles(era) {
+      document.getElementById('chronicles-list').innerHTML = chronicles.filter(c=>era==='all'||c.era===era).map(c=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${c.t}</span><span class="font-mono text-[#1db954]">${c.d}</span></div><div class="text-zinc-400 mt-0.5">${c.e}</div></div>`).join('');
+    }
+    function filterEra(era, btn) { document.querySelectorAll('.era-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderChronicles(era); }
+    renderChronicles('all');
+
+    document.getElementById('codex-grid').innerHTML = [
+      ['/ardak_kuyrdak','608×','Fade (2025-08-20)'],['/burn_hst','39×','Skobka (2025-11-30)'],
+      ['/cherone_peperone','29×','Zhasulan 🍃 (2025-11-07)'],['/yerlan_paluan','21×','Zhasulan 🍃 (2025-11-01)'],
+      ['/orph_save_us','18×','мейр (2026-03-25)'],['/yerlan_chushpan','17×','jägermeister (2025-11-04)'],
+      ['/release_the_hans_files','16×','Eldorado (2026-05-10)'],['/yerlan_pahan','14×','mysticmans499 (2025-11-10)'],
+      ['/103','13×','Tokha (2026-10-12)'],['/ben_ten','11×','vitaliy (2025-11-30)'],
+      ['/sosal','10×','macdriver (2026-04-15)'],['/yerlan_tarakan','8×','Darkhan (2025-11-03)'],
+      ['/bered_eken','8×','raimo (2026-10-20)'],['/samat_deputat','7×','Altair (2025-11-10)']
+    ].map(([cmd,cnt,by])=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span><strong class="text-[#1db954] font-mono">${cmd}</strong> <span class="text-zinc-400">(${by})</span></span><span class="font-mono font-bold">${cnt}</span></div>`).join('');
+
+    // ==================== 9. POLLS, PINS, BELOVED & TRAGIC ====================
+    document.getElementById('polls-list').innerHTML = D.polls.slice(0,6).map(p=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="font-bold">${p.q}</div><div class="text-zinc-400 mt-0.5">${p.by} • ${p.date} • <strong class="text-[#1db954]">${p.votes.toLocaleString()} votes</strong></div></div>`).join('');
+    document.getElementById('channels-list').innerHTML = D.topChannels.map(c=>`<div class="flex justify-between"><span>${c.name}</span><span class="font-mono text-zinc-400">${c.cnt}×</span></div>`).join('');
+    document.getElementById('domains-list').innerHTML = D.topDomains.map(d=>`<div class="flex justify-between"><span>${d.name}</span><span class="font-mono text-zinc-400">${d.cnt}×</span></div>`).join('');
+    document.getElementById('pins-list').innerHTML = D.pins.slice(0,6).map(p=>`<div class="p-2 rounded bg-zinc-900 border border-zinc-800"><strong>${p.by}</strong> (${p.date}): <span class="text-zinc-400">${p.text}</span></div>`).join('');
+    document.getElementById('study-urls-list').innerHTML = D.studyUrls.map(u=>`<div class="flex justify-between gap-2"><a href="${u.url}" target="_blank" class="text-cyan-400 hover:underline truncate">${u.url}</a><span class="font-mono text-zinc-400 shrink-0">${u.cnt}×</span></div>`).join('');
+    document.getElementById('beloved-list').innerHTML = [
+      ['🥇 37⭐','orph (2026-02-05)','Guys I have just posted some notes for CSCI 152 as I did with 151...'],
+      ['🥈 31⭐','$aid Omirtay (2026-01-22)','Степа всем упала?'],
+      ['🥉 30⭐','li (2026-05-15)','[PHOTO] украл грант у первашей 🤩'],
+      ['4. 29⭐','Расул / Rassul (2025-08-22)','Мы 8 битные нахуй'],
+      ['5. 28⭐',"nuri's leka (2026-02-11)",'ема прикол оказ седня день women in stem, с вашим днем ксницы наши!!'],
+      ['6. 24⭐','S (2026-01-14)','Я НА ГРАНТ ПЕРЕШЛА😭'],
+    ].map(([r,a,t])=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${a}</span><span class="text-[#1db954]">${r}</span></div><div class="italic text-zinc-300 mt-0.5">"${t}"</div></div>`).join('');
+    document.getElementById('tragic-list').innerHTML = D.tragicMsgs.map(t=>`<div class="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800"><div class="flex justify-between font-bold"><span>${t.by} (${t.date})</span><span class="text-rose-400 font-mono">${t.eb}</span></div><div class="italic text-zinc-400 mt-0.5">"${t.text || '[Media]'}"</div></div>`).join('');
+
+    // ==================== 10. STORY MODE ====================
+    const stories = [
+      {bg:'from-emerald-600 to-teal-900',tag:'CAN\'T SHOWER \'29 WRAPPED',big:'64,909',sub:'Messages sent across 484 days by 255 CS students. Printed out, that\'s a 1,419-page novel.'},
+      {bg:'from-purple-600 to-indigo-950',tag:'TOP CHATTERS PODIUM',big:'Astolfo #1',sub:'3,726 msgs • #2 мейр (3,555) • #3 nuri\'s leka (3,373).'},
+      {bg:'from-rose-600 to-red-950',tag:'SEMESTER SWEARFLATION',big:'1.7% → 3.0%',sub:'Swear rate climbed every semester: Fall \'25 (1.7%) → Spring \'26 (2.4%) → Fall \'26 (3.0%).'},
+      {bg:'from-amber-500 to-orange-950',tag:'SACRED BOT COMMAND',big:'608×',sub:'/ardak_kuyrdak was typed 608 times — more than "спасибо" (133) and "рахмет" (121) combined.'},
+      {bg:'from-sky-600 to-blue-950',tag:'DEJA VU INDEX',big:'93×',sub:'"Аттенданс есть?" was asked 93 separate times across 3 semesters.'},
+      {bg:'from-cyan-500 to-violet-950',tag:'NEW: PLAY CS29RILLION',big:'🤿 7,000m',sub:'Test your chat lore in CS29rillion — 7 prompts, 25s each, deeper obscurity = higher leaderboard rank!'}
+    ];
+    let sIdx = 0;
+    function renderStory() {
+      const s = stories[sIdx];
+      document.getElementById('story-bars').innerHTML = stories.map((_,i)=>`<div class="flex-1 h-1 rounded-full bg-white/25 overflow-hidden"><div class="h-full bg-white story-bar" style="width:${i<=sIdx?'100%':'0%'}"></div></div>`).join('');
+      const card = document.getElementById('story-card');
+      card.className = `rounded-2xl p-6 min-h-[340px] flex flex-col justify-between text-white shadow-2xl bg-gradient-to-br ${s.bg}`;
+      card.innerHTML = `<div class="text-xs uppercase tracking-widest opacity-80 font-bold">${s.tag}</div><div class="text-4xl sm:text-5xl font-black my-4">${s.big}</div><div class="text-sm sm:text-base opacity-95">${s.sub}</div>`;
+    }
+    function openStory() { sIdx=0; document.getElementById('story-overlay').classList.remove('hidden'); renderStory(); }
+    function closeStory() { document.getElementById('story-overlay').classList.add('hidden'); }
+    function nextStory() { if (sIdx < stories.length-1) { sIdx++; renderStory(); } else closeStory(); }
+    function prevStory() { if (sIdx > 0) { sIdx--; renderStory(); } }
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('story-overlay').classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') nextStory();
+      if (e.key === 'ArrowLeft') prevStory();
+      if (e.key === 'Escape') closeStory();
+    });
+  </script>
+</body>
+</html>
